@@ -1,29 +1,99 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HESCOM Admin Portal</title>
-    <!-- Google Fonts -->
+    <title>HESCOM Portal — Consumer Lookup & Sheet Management</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230284C7'/%3E%3Cpath d='M36 12L18 36h13l-3 16 18-24H33l3-16z' fill='%23FFFFFF'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <style>
+        /* =========================================================
+           HESCOM Design System — Light (Default) & Dark Themes
+           ========================================================= */
         :root {
-            --primary: #6366F1;
-            --primary-dark: #4F46E5;
-            --accent: #EC4899;
-            --bg-start: #0F172A;
-            --bg-end: #1E1B4B;
-            --card-bg: rgba(30, 41, 59, 0.7);
-            --text-primary: #F8FAFC;
-            --text-secondary: #94A3B8;
-            --border-color: rgba(255, 255, 255, 0.08);
-            --error: #EF4444;
+            --brand-50: #F0F9FF;
+            --brand-100: #E0F2FE;
+            --brand-200: #BAE6FD;
+            --brand-500: #0284C7;
+            --brand-600: #0369A1;
+            --brand-700: #075985;
+
+            --amber-400: #FBBF24;
+            --amber-500: #F59E0B;
+            --amber-600: #EA580C;
+
+            --bg-canvas: #F1F5F9;
+            --bg-canvas-accent: #E8F1FA;
+            --bg-surface: #FFFFFF;
+            --bg-subtle: #F8FAFC;
+            --bg-input: #FFFFFF;
+            --bg-sidebar: #FFFFFF;
+
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #64748B;
+            --text-on-brand: #FFFFFF;
+
+            --border-subtle: #E2E8F0;
+            --border-strong: #CBD5E1;
+            --focus-ring: rgba(2, 132, 199, 0.18);
+
             --success: #10B981;
+            --success-bg: #ECFDF5;
+            --success-border: #A7F3D0;
+            --warning: #F59E0B;
+            --warning-bg: #FFFBEB;
+            --error: #EF4444;
+            --error-bg: #FEF2F2;
+            --error-border: #FECACA;
+
+            --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 10px 28px -6px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 20px 48px -12px rgba(15, 23, 42, 0.14);
+            --shadow-amber: 0 8px 20px -4px rgba(245, 158, 11, 0.42);
+            --shadow-brand: 0 8px 20px -4px rgba(2, 132, 199, 0.35);
+
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-pill: 9999px;
+
+            --sidebar-width: 264px;
+            --topbar-height: 68px;
+            --transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-canvas: #0B1120;
+            --bg-canvas-accent: #111A2E;
+            --bg-surface: #151E32;
+            --bg-subtle: #1B263B;
+            --bg-input: #0F172A;
+            --bg-sidebar: #111827;
+
+            --text-primary: #F8FAFC;
+            --text-secondary: #CBD5E1;
+            --text-muted: #94A3B8;
+
+            --border-subtle: rgba(148, 163, 184, 0.16);
+            --border-strong: rgba(148, 163, 184, 0.28);
+            --focus-ring: rgba(56, 189, 248, 0.24);
+
+            --success-bg: rgba(16, 185, 129, 0.14);
+            --success-border: rgba(16, 185, 129, 0.35);
+            --warning-bg: rgba(245, 158, 11, 0.14);
+            --error-bg: rgba(239, 68, 68, 0.14);
+            --error-border: rgba(239, 68, 68, 0.35);
+
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+            --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.55);
         }
 
         * {
@@ -32,492 +102,2322 @@
             padding: 0;
         }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
-            color: var(--text-primary);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+        html, body {
+            min-height: 100%;
+            width: 100%;
             overflow-x: hidden;
         }
 
-        /* Glassmorphic Container */
-        .glass-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--border-color);
-            border-radius: 24px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            transition: all 0.3s ease;
-        }
-
-        /* Login Layout */
-        .login-wrapper {
-            width: 100%;
-            max-width: 420px;
-            padding: 40px;
-            text-align: center;
-        }
-
-        .logo-area {
-            margin-bottom: 24px;
-        }
-
-        .logo-icon {
-            font-size: 48px;
-            color: var(--primary);
-            margin-bottom: 12px;
-            text-shadow: 0 0 16px rgba(99, 102, 241, 0.4);
-        }
-
-        h2 {
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            letter-spacing: -0.5px;
-        }
-
-        .subtitle {
-            color: var(--text-secondary);
-            font-size: 14px;
-            margin-bottom: 32px;
-        }
-
-        .input-group {
-            position: relative;
-            margin-bottom: 20px;
-            text-align: left;
-        }
-
-        .input-group label {
-            display: block;
-            font-size: 12px;
-            color: var(--text-secondary);
-            font-weight: 600;
-            margin-bottom: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .input-group i {
-            position: absolute;
-            left: 16px;
-            top: 36px;
-            color: var(--text-secondary);
-        }
-
-        .input-field {
-            width: 100%;
-            padding: 12px 16px 12px 42px;
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at top right, var(--bg-canvas-accent), var(--bg-canvas) 62%);
+            background-attachment: fixed;
             color: var(--text-primary);
-            font-size: 15px;
-            outline: none;
-            transition: all 0.2s ease;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .input-field:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-            background: rgba(15, 23, 42, 0.8);
+        button, input, select, textarea {
+            font-family: inherit;
         }
 
-        .btn {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(90deg, #6366F1 0%, #A855F7 100%);
-            border: none;
-            border-radius: 12px;
-            color: white;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        a {
+            color: var(--brand-500);
+            text-decoration: none;
         }
 
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        a:hover {
+            text-decoration: underline;
         }
 
-        .btn:active {
-            transform: translateY(0);
+        .hidden {
+            display: none !important;
         }
 
-        .error-msg {
-            color: var(--error);
-            font-size: 14px;
-            margin-top: 16px;
-            display: none;
-            font-weight: 500;
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        /* Dashboard Layout */
-        .dashboard-container {
-            width: 100%;
-            max-width: 1100px;
-            padding: 32px;
-            display: none;
-            flex-direction: column;
-            align-self: flex-start;
-            margin: 40px auto;
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
-        .dashboard-header {
+        .animate-in {
+            animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* =========================================================
+           Initial Auth Check Overlay (prevents blank flash)
+           ========================================================= */
+        .boot-screen {
+            min-height: 100vh;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
-            margin-bottom: 32px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border-color);
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            gap: 16px;
         }
 
-        .user-badge {
+        .boot-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: var(--shadow-brand);
+        }
+
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--border-subtle);
+            border-top-color: var(--brand-500);
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* =========================================================
+           Authentication Shell (Login & Signup)
+           ========================================================= */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 28px 16px;
+            position: relative;
+        }
+
+        .auth-theme-toggle {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 20;
+        }
+
+        .auth-shell {
+            width: 100%;
+            max-width: 960px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            display: grid;
+            grid-template-columns: 1fr 1.08fr;
+            overflow: hidden;
+        }
+
+        .auth-brand-panel {
+            background: linear-gradient(155deg, #0369A1 0%, #0284C7 52%, #0EA5E9 100%);
+            color: #FFFFFF;
+            padding: 44px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-brand-panel::after {
+            content: '';
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
+            bottom: -90px;
+            right: -70px;
+            pointer-events: none;
+        }
+
+        .brand-mark {
             display: flex;
             align-items: center;
             gap: 12px;
         }
 
-        .user-avatar {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, #6366F1 0%, #EC4899 100%);
-            border-radius: 50%;
+        .brand-mark-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: #FFFFFF;
+            padding: 3px;
+            border: 2px solid rgba(255, 255, 255, 0.45);
             display: flex;
+            align-items: center;
             justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
+        }
+
+        .brand-mark-icon img,
+        .sidebar-brand-badge img,
+        .topbar-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .topbar-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #FFFFFF;
+            padding: 2px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-xs);
+            display: inline-flex;
             align-items: center;
-            font-weight: 700;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
         }
 
-        .user-email {
-            font-size: 14px;
-            font-weight: 500;
+        .brand-mark-text {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
         }
 
-        .btn-outline {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            padding: 8px 16px;
-            border-radius: 8px;
-            color: var(--text-primary);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-size: 14px;
+        .brand-hero {
+            margin: 36px 0;
+            position: relative;
+            z-index: 1;
         }
 
-        .btn-outline:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: var(--error);
-            color: var(--error);
-        }
-
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 1.8fr;
-            gap: 32px;
-        }
-
-        @media (max-width: 900px) {
-            .dashboard-grid {
-                grid-template-columns: 1fr;
-            }
-            body {
-                align-items: flex-start;
-            }
-        }
-
-        .section-title {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .section-title i {
-            color: var(--primary);
-        }
-
-        /* Upload Card */
-        .upload-card {
-            padding: 24px;
-        }
-
-        .file-dropzone {
-            border: 2px dashed var(--border-color);
-            border-radius: 16px;
-            padding: 32px 16px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            margin-bottom: 20px;
-            background: rgba(15, 23, 42, 0.3);
-        }
-
-        .file-dropzone:hover, .file-dropzone.dragover {
-            border-color: var(--primary);
-            background: rgba(99, 102, 241, 0.05);
-        }
-
-        .file-dropzone i {
-            font-size: 32px;
-            color: var(--text-secondary);
+        .brand-hero h1 {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.22;
+            letter-spacing: -0.03em;
             margin-bottom: 12px;
         }
 
-        .file-dropzone p {
+        .brand-hero p {
+            font-size: 14.5px;
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.6;
+        }
+
+        .brand-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.94);
+        }
+
+        .brand-features li i {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .auth-form-panel {
+            padding: 40px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-tabs {
+            display: inline-flex;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-pill);
+            padding: 4px;
+            margin-bottom: 24px;
+            align-self: flex-start;
+        }
+
+        .auth-tab {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .auth-tab.active {
+            background: var(--bg-surface);
+            color: var(--brand-500);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .auth-header {
+            margin-bottom: 22px;
+        }
+
+        .auth-header h2 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin-bottom: 6px;
+        }
+
+        .auth-header p {
+            color: var(--text-secondary);
             font-size: 14px;
+        }
+
+        /* =========================================================
+           Form Controls & Buttons
+           ========================================================= */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon-left {
+            position: absolute;
+            left: 14px;
+            color: var(--text-muted);
+            font-size: 15px;
+            pointer-events: none;
+            transition: color var(--transition);
+        }
+
+        .input-control {
+            width: 100%;
+            height: 46px;
+            padding: 0 42px 0 42px;
+            background: var(--bg-input);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 14.5px;
+            outline: none;
+            transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+        }
+
+        .input-control.no-left-icon {
+            padding-left: 14px;
+        }
+
+        .input-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        .input-control:focus {
+            border-color: var(--brand-500);
+            box-shadow: 0 0 0 3.5px var(--focus-ring);
+        }
+
+        .input-wrap:focus-within .input-icon-left {
+            color: var(--brand-500);
+        }
+
+        .input-control.is-invalid {
+            border-color: var(--error);
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14);
+        }
+
+        .input-action-right {
+            position: absolute;
+            right: 10px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .input-action-right:hover {
+            color: var(--text-primary);
+            background: var(--bg-subtle);
+        }
+
+        .field-error {
+            font-size: 12px;
+            color: var(--error);
+            font-weight: 500;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .field-error.visible {
+            display: block;
+        }
+
+        .form-row-between {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 6px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--brand-500);
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--brand-500);
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .link-btn:hover {
+            text-decoration: underline;
+        }
+
+        /* Password Strength */
+        .strength-meter {
+            margin-top: 8px;
+            display: none;
+        }
+
+        .strength-meter.visible {
+            display: block;
+        }
+
+        .strength-bars {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .strength-bar {
+            height: 4px;
+            border-radius: 99px;
+            background: var(--border-subtle);
+            transition: background 0.25s ease;
+        }
+
+        .strength-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 46px;
+            padding: 0 20px;
+            border-radius: var(--radius-md);
+            font-size: 14.5px;
+            font-weight: 600;
+            border: 1.5px solid transparent;
+            cursor: pointer;
+            transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition), opacity var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-pill {
+            border-radius: var(--radius-pill);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+            color: #FFFFFF;
+            box-shadow: var(--shadow-brand);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px -4px rgba(2, 132, 199, 0.45);
+        }
+
+        .btn-amber {
+            background: linear-gradient(135deg, var(--amber-500), var(--amber-600));
+            color: #FFFFFF;
+            box-shadow: var(--shadow-amber);
+        }
+
+        .btn-amber:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 26px -4px rgba(234, 88, 12, 0.48);
+        }
+
+        .btn-outline {
+            background: var(--bg-surface);
+            border-color: var(--border-strong);
+            color: var(--text-primary);
+        }
+
+        .btn-outline:hover:not(:disabled) {
+            background: var(--bg-subtle);
+            border-color: var(--brand-500);
+            color: var(--brand-500);
+        }
+
+        .btn-danger-outline {
+            background: transparent;
+            border-color: var(--error-border);
+            color: var(--error);
+        }
+
+        .btn-danger-outline:hover:not(:disabled) {
+            background: var(--error-bg);
+            border-color: var(--error);
+        }
+
+        .btn-sm {
+            height: 36px;
+            padding: 0 14px;
+            font-size: 13px;
+            border-radius: var(--radius-sm);
+        }
+
+        .btn-icon {
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            border-radius: 10px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
             color: var(--text-secondary);
         }
 
-        .file-dropzone span {
-            color: var(--primary);
+        .btn-icon:hover:not(:disabled) {
+            color: var(--brand-500);
+            border-color: var(--brand-500);
+            background: var(--brand-50);
+        }
+
+        [data-theme="dark"] .btn-icon:hover:not(:disabled) {
+            background: rgba(2, 132, 199, 0.14);
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            font-size: 13.5px;
+            font-weight: 500;
+            display: none;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .alert.visible {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .alert-error {
+            background: var(--error-bg);
+            border: 1px solid var(--error-border);
+            color: var(--error);
+        }
+
+        .alert-success {
+            background: var(--success-bg);
+            border: 1px solid var(--success-border);
+            color: var(--success);
+        }
+
+        .auth-footer-switch {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 13.5px;
+            color: var(--text-secondary);
+        }
+
+        /* =========================================================
+           Main App Shell (Sidebar + Topbar + Content)
+           ========================================================= */
+        .app-shell {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.48);
+            backdrop-filter: blur(2px);
+            z-index: 40;
+        }
+
+        .sidebar-backdrop.open {
+            display: block;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 50;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .sidebar-header {
+            height: var(--topbar-height);
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-brand-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .sidebar-brand-name {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .sidebar-brand-sub {
+            font-size: 11px;
+            color: var(--text-muted);
             font-weight: 500;
         }
 
-        #fileInput {
-            display: none;
-        }
-
-        .selected-file-info {
-            display: none;
-            background: rgba(99, 102, 241, 0.1);
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            border-radius: 8px;
-            padding: 8px 12px;
-            font-size: 13px;
-            margin-top: 12px;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .selected-file-info button {
-            background: transparent;
-            border: none;
-            color: var(--error);
-            cursor: pointer;
-        }
-
-        /* Progress Area */
-        .progress-container {
-            display: none;
-            margin-top: 20px;
-        }
-
-        .progress-bar-wrapper {
-            background: rgba(255, 255, 255, 0.1);
-            height: 8px;
-            border-radius: 4px;
-            overflow: hidden;
-            margin-bottom: 8px;
-        }
-
-        .progress-bar {
-            background: linear-gradient(90deg, #6366F1 0%, #A855F7 100%);
-            width: 0%;
-            height: 100%;
-            transition: width 0.1s linear;
-        }
-
-        .progress-text {
+        .sidebar-nav {
+            flex: 1;
+            padding: 16px 12px;
             display: flex;
-            justify-content: space-between;
-            font-size: 12px;
+            flex-direction: column;
+            gap: 6px;
+            overflow-y: auto;
+        }
+
+        .nav-section-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            padding: 10px 12px 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: none;
+            background: transparent;
             color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: var(--transition);
         }
 
-        /* Sheets List Card */
-        .sheets-card {
-            padding: 24px;
+        .nav-item:hover {
+            background: var(--bg-subtle);
+            color: var(--text-primary);
         }
 
-        .sheets-list {
+        .nav-item.active {
+            background: var(--brand-50);
+            color: var(--brand-600);
+        }
+
+        [data-theme="dark"] .nav-item.active {
+            background: rgba(2, 132, 199, 0.16);
+            color: #38BDF8;
+        }
+
+        .nav-item i {
+            width: 18px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .sidebar-footer {
+            padding: 14px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .user-mini-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-radius: 12px;
+            background: var(--bg-subtle);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--brand-500), #0EA5E9);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .user-mini-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .user-mini-name {
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-mini-role {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--brand-500);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .main-column {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .topbar {
+            height: var(--topbar-height);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+
+        [data-theme="dark"] .topbar {
+            background: rgba(17, 24, 39, 0.82);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+        }
+
+        .page-title {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .content-container {
+            flex: 1;
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 28px 24px 40px;
+        }
+
+        /* =========================================================
+           Home Page: "Find a consumer" Card (Matches Reference Image)
+           ========================================================= */
+        .find-consumer-wrapper {
+            max-width: 620px;
+            margin: 0 auto 32px;
+        }
+
+        .find-consumer-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            padding: 0;
+            overflow: hidden;
+            transition: box-shadow var(--transition);
+        }
+
+        .find-consumer-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .find-card-top-band {
+            background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+            border-bottom: 1px solid #C7D2FE;
+            padding: 24px 26px 20px;
+        }
+
+        [data-theme="dark"] .find-card-top-band {
+            background: linear-gradient(135deg, #1E1B4B 0%, #1E293B 100%);
+            border-bottom-color: rgba(129, 140, 248, 0.25);
+        }
+
+        .find-card-body-band {
+            padding: 22px 26px 26px;
+        }
+
+        .find-card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .find-card-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #4F46E5, #4338CA);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.34);
+            flex-shrink: 0;
+        }
+
+        .find-card-title {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #1E1B4B;
+            line-height: 1.2;
+        }
+
+        [data-theme="dark"] .find-card-title {
+            color: #EEF2FF;
+        }
+
+        .find-card-subtitle {
+            font-size: 14px;
+            color: #4338CA;
+            font-weight: 500;
+            margin-top: 3px;
+        }
+
+        [data-theme="dark"] .find-card-subtitle {
+            color: #A5B4FC;
+        }
+
+        .search-mode-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 0;
+        }
+
+        .mode-chip {
+            padding: 7px 14px;
+            border-radius: var(--radius-pill);
+            border: 1px solid #C7D2FE;
+            background: rgba(255, 255, 255, 0.85);
+            color: #3730A3;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        [data-theme="dark"] .mode-chip {
+            background: rgba(15, 23, 42, 0.65);
+            border-color: rgba(129, 140, 248, 0.3);
+            color: #C7D2FE;
+        }
+
+        .mode-chip:hover {
+            border-color: #4F46E5;
+            color: #4F46E5;
+            background: #FFFFFF;
+        }
+
+        .mode-chip.active {
+            background: linear-gradient(135deg, #4F46E5, #4338CA);
+            border-color: #4F46E5;
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.32);
+        }
+
+        .consumer-input-box {
+            height: 52px;
+            border-radius: 14px;
+            border: 1.8px solid var(--brand-500);
+            font-size: 15.5px;
+            font-weight: 500;
+        }
+
+        .consumer-helper-text {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            margin-bottom: 18px;
+        }
+
+        .active-sheet-filter-pill {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: var(--brand-50);
+            border: 1px solid var(--brand-200);
+            color: var(--brand-700);
+            font-size: 12.5px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        [data-theme="dark"] .active-sheet-filter-pill {
+            background: rgba(2, 132, 199, 0.16);
+            border-color: rgba(56, 189, 248, 0.3);
+            color: #7DD3FC;
+        }
+
+        .active-sheet-filter-pill.visible {
+            display: flex;
+        }
+
+        .find-card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-show-details {
+            height: 50px;
+            font-size: 15.5px;
+            font-weight: 700;
+        }
+
+        .btn-clear-search {
+            height: 46px;
+            font-size: 14.5px;
+            font-weight: 600;
+        }
+
+        /* =========================================================
+           Search Results & Consumer Detail Cards
+           ========================================================= */
+        .section-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .section-heading {
+            font-size: 17px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .count-badge {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: var(--radius-pill);
+            background: var(--brand-50);
+            color: var(--brand-600);
+            border: 1px solid var(--brand-200);
+        }
+
+        [data-theme="dark"] .count-badge {
+            background: rgba(2, 132, 199, 0.18);
+            border-color: rgba(56, 189, 248, 0.28);
+            color: #7DD3FC;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 18px;
+            margin-bottom: 36px;
+        }
+
+        .consumer-card {
+            background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 36%);
+            border: 1px solid #99F6E4;
+            border-top: 4px solid #0D9488;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: 20px;
             display: flex;
             flex-direction: column;
             gap: 16px;
-            max-height: 500px;
-            overflow-y: auto;
-            padding-right: 4px;
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
         }
 
-        .sheet-item {
-            background: rgba(15, 23, 42, 0.4);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 16px;
+        [data-theme="dark"] .consumer-card {
+            background: linear-gradient(180deg, #112A2E 0%, #151E32 38%);
+            border-color: rgba(45, 212, 191, 0.28);
+            border-top: 4px solid #14B8A6;
+        }
+
+        .consumer-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: #14B8A6;
+        }
+
+        .consumer-card-top {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            transition: all 0.2s ease;
+            align-items: flex-start;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(13, 148, 136, 0.18);
         }
 
-        .sheet-item:hover {
-            border-color: rgba(255, 255, 255, 0.15);
-            background: rgba(15, 23, 42, 0.6);
+        .consumer-rr {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0F766E;
+            letter-spacing: -0.01em;
         }
 
-        .sheet-info h4 {
-            font-size: 16px;
+        [data-theme="dark"] .consumer-rr {
+            color: #5EEAD4;
+        }
+
+        .consumer-sheet-tag {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .status-pill {
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid var(--success-border);
+            white-space: nowrap;
+        }
+
+        .consumer-fields-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 12px;
+        }
+
+        .detail-field-tile {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 11px;
+            padding: 9px 11px;
+        }
+
+        [data-theme="dark"] .detail-field-tile {
+            background: rgba(15, 23, 42, 0.55);
+            border-color: rgba(148, 163, 184, 0.16);
+        }
+
+        .detail-field-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #0F766E;
+            margin-bottom: 3px;
+        }
+
+        [data-theme="dark"] .detail-field-label {
+            color: #5EEAD4;
+        }
+
+        .detail-field-value {
+            font-size: 13.5px;
             font-weight: 600;
-            margin-bottom: 4px;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+
+        .copy-conid-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--brand-50);
+            border: 1px solid var(--brand-200);
+            color: var(--brand-600);
+            padding: 3px 9px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .copy-conid-btn {
+            background: rgba(2, 132, 199, 0.16);
+            border-color: rgba(56, 189, 248, 0.3);
+            color: #7DD3FC;
+        }
+
+        .copy-conid-btn:hover {
+            background: var(--brand-500);
+            color: #FFFFFF;
+            border-color: var(--brand-500);
+        }
+
+        .consumer-card-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        /* =========================================================
+           Sheets List & Admin Cards
+           ========================================================= */
+        .panel-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: 22px;
+        }
+
+        .sheets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .sheet-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .sheet-card:hover {
+            border-color: var(--brand-500);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .sheet-card.selected {
+            border-color: var(--brand-500);
+            background: var(--brand-50);
+        }
+
+        [data-theme="dark"] .sheet-card.selected {
+            background: rgba(2, 132, 199, 0.14);
+        }
+
+        .sheet-card-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .sheet-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .sheet-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .sheet-meta {
-            font-size: 12px;
-            color: var(--text-secondary);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 3px;
         }
 
-        .sheet-meta span {
-            margin-right: 12px;
+        .sheet-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
         }
 
-        .sheet-delete-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-secondary);
-            font-size: 16px;
+        /* Upload Dropzone */
+        .upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 24px;
+        }
+
+        .file-dropzone {
+            border: 2px dashed var(--border-strong);
+            border-radius: var(--radius-lg);
+            padding: 34px 20px;
+            text-align: center;
             cursor: pointer;
-            padding: 8px;
-            border-radius: 8px;
-            transition: all 0.2s ease;
+            background: var(--bg-subtle);
+            transition: var(--transition);
+            margin-bottom: 16px;
         }
 
-        .sheet-delete-btn:hover {
-            background: rgba(239, 68, 68, 0.1);
+        .file-dropzone:hover, .file-dropzone.dragover {
+            border-color: var(--brand-500);
+            background: var(--brand-50);
+        }
+
+        [data-theme="dark"] .file-dropzone:hover,
+        [data-theme="dark"] .file-dropzone.dragover {
+            background: rgba(2, 132, 199, 0.12);
+        }
+
+        .file-dropzone i {
+            font-size: 34px;
+            color: var(--brand-500);
+            margin-bottom: 10px;
+        }
+
+        .selected-file-pill {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background: var(--success-bg);
+            border: 1px solid var(--success-border);
+            color: var(--text-primary);
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .selected-file-pill.visible {
+            display: flex;
+        }
+
+        .progress-wrap {
+            display: none;
+            margin-top: 16px;
+        }
+
+        .progress-wrap.visible {
+            display: block;
+        }
+
+        .progress-track {
+            height: 8px;
+            border-radius: 99px;
+            background: var(--bg-subtle);
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--brand-500), #38BDF8);
+            transition: width 0.2s ease;
+        }
+
+        /* Users Table */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 640px;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 13.5px;
+        }
+
+        th {
+            background: var(--bg-subtle);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: var(--bg-subtle);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: var(--radius-pill);
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .badge-admin {
+            background: var(--brand-50);
+            color: var(--brand-600);
+        }
+
+        .badge-user {
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+        }
+
+        .badge-banned {
+            background: var(--error-bg);
             color: var(--error);
         }
 
-        /* Scrollbar styling */
-        ::-webkit-scrollbar {
-            width: 6px;
+        /* Empty & Loading States */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius-lg);
+            background: var(--bg-surface);
+            color: var(--text-muted);
         }
-        ::-webkit-scrollbar-track {
-            background: transparent;
+
+        .empty-state i {
+            font-size: 32px;
+            color: var(--brand-500);
+            opacity: 0.65;
+            margin-bottom: 10px;
         }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 3px;
+
+        .empty-state h4 {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.2);
+
+        /* =========================================================
+           Modals & Toasts
+           ========================================================= */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 500px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            padding: 26px;
+            margin: auto;
+            animation: fadeSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .modal-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .toast-stack {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 120;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 360px;
+            width: calc(100% - 40px);
+            pointer-events: none;
+        }
+
+        .toast {
+            pointer-events: auto;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--brand-500);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13.5px;
+            font-weight: 500;
+            animation: fadeSlideUp 0.25s ease;
+        }
+
+        .toast.success { border-left-color: var(--success); }
+        .toast.error { border-left-color: var(--error); }
+
+        .app-footer {
+            padding: 18px 24px;
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        /* =========================================================
+           Responsive Breakpoints
+           ========================================================= */
+        @media (max-width: 960px) {
+            .auth-shell {
+                grid-template-columns: 1fr;
+                max-width: 460px;
+            }
+            .auth-brand-panel {
+                padding: 28px 24px;
+            }
+            .brand-hero {
+                margin: 20px 0 12px;
+            }
+            .brand-hero h1 {
+                font-size: 22px;
+            }
+            .brand-features {
+                display: none;
+            }
+            .upload-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-column {
+                margin-left: 0;
+            }
+            .mobile-menu-btn {
+                display: inline-flex;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .auth-form-panel {
+                padding: 28px 22px;
+            }
+            .content-container {
+                padding: 18px 14px 32px;
+            }
+            .find-card-top-band {
+                padding: 18px 18px 16px;
+            }
+            .find-card-body-band {
+                padding: 18px 18px 20px;
+            }
+            .find-card-title {
+                font-size: 19px;
+            }
+            .results-grid,
+            .sheets-grid {
+                grid-template-columns: 1fr;
+            }
+            .consumer-fields-grid {
+                grid-template-columns: 1fr;
+            }
+            .topbar {
+                padding: 0 14px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- LOGIN WRAPPER -->
-    <div id="loginSection" class="glass-card login-wrapper">
-        <div class="logo-area">
-            <i class="fa-solid fa-cloud-arrow-up logo-icon"></i>
-            <h2>HESCOM Portal</h2>
-            <div class="subtitle">Admin Spreadsheet Upload Service</div>
-        </div>
-
-        <form id="loginForm" onsubmit="handleLogin(event)">
-            <div class="input-group">
-                <label for="emailInput">Email Address</label>
-                <i class="fa-solid fa-envelope"></i>
-                <input type="email" id="emailInput" class="input-field" placeholder="admin@hescom.com" required>
-            </div>
-            
-            <div class="input-group">
-                <label for="passwordInput">Password</label>
-                <i class="fa-solid fa-lock"></i>
-                <input type="password" id="passwordInput" class="input-field" placeholder="••••••••" required>
-            </div>
-
-            <button type="submit" class="btn" id="loginBtn">Sign In to Dashboard</button>
-            <div id="errorMsg" class="error-msg"></div>
-        </form>
+    <!-- =========================================================
+         BOOT / AUTH CHECKING SCREEN
+         ========================================================= -->
+    <div id="bootScreen" class="boot-screen">
+        <div class="boot-logo" style="background:#FFFFFF;padding:4px;"><img src="logo_hescom.png" alt="HESCOM Logo" style="width:100%;height:100%;border-radius:14px;object-fit:cover;"></div>
+        <div class="spinner" aria-label="Loading"></div>
+        <p style="font-size: 14px; color: var(--text-secondary); font-weight: 500;">Loading HESCOM Portal...</p>
     </div>
 
-    <!-- DASHBOARD CONTAINER -->
-    <div id="dashboardSection" class="glass-card dashboard-container">
-        <div class="dashboard-header">
-            <div>
-                <h2>HESCOM Importer</h2>
-                <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Convert and Sync Excel sheets to Realtime Database</div>
-            </div>
-            <div class="user-badge">
-                <div class="user-avatar" id="avatarText">A</div>
-                <div>
-                    <div class="user-email" id="userNameText">admin@hescom.com</div>
-                    <div style="font-size: 11px; color: var(--accent); font-weight: 600; text-transform: uppercase; margin-top: 2px;">Administrator</div>
+    <!-- =========================================================
+         AUTH VIEW (LOGIN & SIGNUP)
+         ========================================================= -->
+    <main id="authView" class="auth-page hidden">
+        <button type="button" class="btn btn-icon auth-theme-toggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">
+            <i class="fa-solid fa-moon theme-toggle-icon"></i>
+        </button>
+
+        <div class="auth-shell animate-in">
+            <!-- Left Branding Panel -->
+            <section class="auth-brand-panel">
+                <div class="brand-mark">
+                    <div class="brand-mark-icon"><img src="logo_hescom.png" alt="HESCOM Logo"></div>
+                    <div>
+                        <div class="brand-mark-text">HESCOM Portal</div>
+                        <div style="font-size: 12px; opacity: 0.85;">Gouse_bnkp Workspace</div>
+                    </div>
                 </div>
-                <button class="btn-outline" onclick="handleLogout()" style="margin-left: 12dp;">
+
+                <div class="brand-hero">
+                    <h1>Consumer Offline Data viewer</h1>
+                    <p>Search RR numbers, Connection IDs, Meter SL numbers, and Phone numbers across authorized spreadsheets in real time.</p>
+                </div>
+
+                <ul class="brand-features">
+                    <li><i class="fa-solid fa-check"></i> Instant Connection ID (CON ID) &amp; RR No lookup</li>
+                    <li><i class="fa-solid fa-check"></i> Real-time Firebase sync with Android app</li>
+                    <li><i class="fa-solid fa-check"></i> Role-based access &amp; Excel import/export</li>
+                </ul>
+            </section>
+
+            <!-- Right Form Panel -->
+            <section class="auth-form-panel">
+                <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+                    <button type="button" id="tabLoginBtn" class="auth-tab active" onclick="navigateTo('#/login')">Log In</button>
+                    <button type="button" id="tabSignupBtn" class="auth-tab" onclick="navigateTo('#/signup')">Sign Up</button>
+                </div>
+
+                <div id="authAlertError" class="alert alert-error" role="alert">
+                    <i class="fa-solid fa-circle-exclamation" style="margin-top: 2px;"></i>
+                    <span id="authAlertErrorText"></span>
+                </div>
+                <div id="authAlertSuccess" class="alert alert-success" role="status">
+                    <i class="fa-solid fa-circle-check" style="margin-top: 2px;"></i>
+                    <span id="authAlertSuccessText"></span>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form id="loginForm" novalidate onsubmit="handleLogin(event)">
+                    <div class="auth-header">
+                        <h2>Welcome back</h2>
+                        <p>Sign in with your HESCOM account credentials.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="loginEmail">Email Address</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-envelope input-icon-left"></i>
+                            <input type="email" id="loginEmail" class="input-control" placeholder="name@hescom.com" autocomplete="email" required>
+                        </div>
+                        <div id="loginEmailError" class="field-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">Password</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-lock input-icon-left"></i>
+                            <input type="password" id="loginPassword" class="input-control" placeholder="Enter your password" autocomplete="current-password" required>
+                            <button type="button" class="input-action-right" onclick="togglePasswordVisibility('loginPassword', this)" aria-label="Show password">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <div id="loginPasswordError" class="field-error"></div>
+                    </div>
+
+                    <div class="form-row-between">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMeCheckbox">
+                            <span>Remember me</span>
+                        </label>
+                        <button type="button" class="link-btn" onclick="openForgotPasswordModal()">Forgot password?</button>
+                    </div>
+
+                    <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-full">
+                        <span class="btn-label">Sign In</span>
+                    </button>
+
+                    <div class="auth-footer-switch">
+                        Don't have an account?
+                        <button type="button" class="link-btn" onclick="navigateTo('#/signup')">Create an account</button>
+                    </div>
+                </form>
+
+                <!-- SIGNUP FORM -->
+                <form id="signupForm" class="hidden" novalidate onsubmit="handleSignup(event)">
+                    <div class="auth-header">
+                        <h2>Create account</h2>
+                        <p>Fill in your details to register your workspace profile.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="signupName">Full Name</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-user input-icon-left"></i>
+                            <input type="text" id="signupName" class="input-control" placeholder="Enter your full name" autocomplete="name" required>
+                        </div>
+                        <div id="signupNameError" class="field-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="signupEmail">Email Address</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-envelope input-icon-left"></i>
+                            <input type="email" id="signupEmail" class="input-control" placeholder="name@hescom.com" autocomplete="email" required>
+                        </div>
+                        <div id="signupEmailError" class="field-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="signupPassword">Password</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-lock input-icon-left"></i>
+                            <input type="password" id="signupPassword" class="input-control" placeholder="Minimum 6 characters" autocomplete="new-password" oninput="updatePasswordStrength(this.value)" required>
+                            <button type="button" class="input-action-right" onclick="togglePasswordVisibility('signupPassword', this)" aria-label="Show password">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <div id="strengthMeter" class="strength-meter">
+                            <div class="strength-bars">
+                                <div class="strength-bar" id="strBar1"></div>
+                                <div class="strength-bar" id="strBar2"></div>
+                                <div class="strength-bar" id="strBar3"></div>
+                                <div class="strength-bar" id="strBar4"></div>
+                            </div>
+                            <div id="strengthText" class="strength-text">Password strength: Weak</div>
+                        </div>
+                        <div id="signupPasswordError" class="field-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="signupConfirmPassword">Confirm Password</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-shield-halved input-icon-left"></i>
+                            <input type="password" id="signupConfirmPassword" class="input-control" placeholder="Re-enter your password" autocomplete="new-password" required>
+                            <button type="button" class="input-action-right" onclick="togglePasswordVisibility('signupConfirmPassword', this)" aria-label="Show confirm password">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <div id="signupConfirmError" class="field-error"></div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 18px;">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="termsCheckbox">
+                            <span>I agree to the <button type="button" class="link-btn" onclick="openTermsModal()">Terms &amp; Usage Policy</button></span>
+                        </label>
+                        <div id="signupTermsError" class="field-error"></div>
+                    </div>
+
+                    <button type="submit" id="signupSubmitBtn" class="btn btn-primary btn-full">
+                        <span class="btn-label">Create Account</span>
+                    </button>
+
+                    <div class="auth-footer-switch">
+                        Already have an account?
+                        <button type="button" class="link-btn" onclick="navigateTo('#/login')">Sign In</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- =========================================================
+         AUTHENTICATED APP SHELL
+         ========================================================= -->
+    <div id="appShell" class="app-shell hidden">
+        <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="closeSidebar()"></div>
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <div class="sidebar-brand-badge" style="background:#FFFFFF;padding:2px;border:1px solid var(--border-subtle);overflow:hidden;"><img src="logo_hescom.png" alt="HESCOM Logo"></div>
+                    <div>
+                        <div class="sidebar-brand-name">Gouse_bnkp</div>
+                        <div class="sidebar-brand-sub">HESCOM Portal</div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-icon mobile-menu-btn" onclick="closeSidebar()" aria-label="Close menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section-label">Workspace</div>
+                <button type="button" class="nav-item active" data-route="#/home" onclick="navigateTo('#/home'); closeSidebar();">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button type="button" class="nav-item" data-route="#/sheets" onclick="navigateTo('#/sheets'); closeSidebar();">
+                    <i class="fa-solid fa-table-list"></i>
+                    <span>Sheets</span>
+                </button>
+
+                <div id="adminNavSection" class="hidden">
+                    <div class="nav-section-label">Administration</div>
+                    <button type="button" class="nav-item" data-route="#/import" onclick="navigateTo('#/import'); closeSidebar();">
+                        <i class="fa-solid fa-file-arrow-up"></i>
+                        <span>Import Excel Sheet</span>
+                    </button>
+                    <button type="button" class="nav-item" data-route="#/users" onclick="navigateTo('#/users'); closeSidebar();">
+                        <i class="fa-solid fa-users-gear"></i>
+                        <span>Manage Users</span>
+                    </button>
+                    <button type="button" class="nav-item" data-route="#/updater" onclick="navigateTo('#/updater'); closeSidebar();">
+                        <i class="fa-solid fa-cloud-arrow-down"></i>
+                        <span>Updater Version</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-mini-card">
+                    <div class="user-avatar" id="sidebarAvatar">U</div>
+                    <div class="user-mini-info">
+                        <div class="user-mini-name" id="sidebarUserName">User</div>
+                        <div class="user-mini-role" id="sidebarUserRole">USER</div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-danger-outline btn-sm btn-full" onclick="handleLogout()">
                     <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign Out</span>
                 </button>
             </div>
+        </aside>
+
+        <!-- MAIN COLUMN -->
+        <div class="main-column">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="btn btn-icon mobile-menu-btn" onclick="openSidebar()" aria-label="Open menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="topbar-logo" title="HESCOM">
+                        <img src="logo_hescom.png" alt="HESCOM Logo">
+                    </div>
+                    <h1 class="page-title" id="topbarTitle">Find a consumer</h1>
+                </div>
+                <div class="topbar-actions">
+                    <button type="button" class="btn btn-icon" onclick="refreshCurrentData()" title="Refresh data" aria-label="Refresh data">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                    <button type="button" class="btn btn-icon" onclick="toggleTheme()" title="Toggle dark mode" aria-label="Toggle dark mode">
+                        <i class="fa-solid fa-moon theme-toggle-icon"></i>
+                    </button>
+                    <div class="topbar-logo" title="HESCOM">
+                        <img src="logo_hescom.png" alt="HESCOM Logo">
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-container">
+                <!-- HOME PAGE: FIND A CONSUMER + PERMITTED SHEETS -->
+                <section id="homePage" class="animate-in">
+                    <!-- Reference-aligned "Find a consumer" Card -->
+                    <div class="find-consumer-wrapper">
+                        <div class="find-consumer-card">
+                            <div class="find-card-top-band">
+                                <div class="find-card-header" style="margin-bottom: 0;">
+                                    <div class="find-card-icon">
+                                        <i class="fa-solid fa-id-card"></i>
+                                    </div>
+                                    <div>
+                                        <h2 class="find-card-title">Find a consumer</h2>
+                                        <p class="find-card-subtitle">Enter RR No, Connection ID, Meter SL No or Phone No</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="find-card-body-band">
+                                <!-- Active sheet scope pill (when user clicks a sheet below) -->
+                                <div id="activeSheetScopePill" class="active-sheet-filter-pill">
+                                    <span><i class="fa-solid fa-table-cells" style="margin-right: 6px;"></i>Searching in: <strong id="activeSheetScopeName">All Sheets</strong></span>
+                                    <button type="button" class="link-btn" style="font-size: 12px;" onclick="clearSheetScope()">All Sheets</button>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-label" for="consumerSearchInput" id="consumerSearchLabel">RR No / Connection ID / Meter SL No / Phone No</label>
+                                    <div class="input-wrap">
+                                        <i class="fa-solid fa-plug input-icon-left"></i>
+                                        <input type="text"
+                                               id="consumerSearchInput"
+                                               class="input-control consumer-input-box"
+                                               placeholder="Enter RR No, Connection ID, Meter SL or Phone"
+                                               autocomplete="off"
+                                               onblur="handleConsumerInputBlur()"
+                                               onkeydown="if(event.key==='Enter'){event.preventDefault(); searchConsumers();}">
+                                        <button type="button" id="consumerInlineClear" class="input-action-right hidden" onclick="clearConsumerSearch()" aria-label="Clear search">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </div>
+                                    <p class="consumer-helper-text">Meter details appear as soon as you leave the box.</p>
+                                </div>
+
+                                <!-- Actions: Show Details (Orange) + Clear (White Outlined) -->
+                                <div class="find-card-actions">
+                                    <button type="button" id="btnShowDetails" class="btn btn-amber btn-pill btn-full btn-show-details" onclick="searchConsumers()">
+                                        <span>Show Details</span>
+                                    </button>
+                                    <button type="button" class="btn btn-outline btn-pill btn-full btn-clear-search" onclick="clearConsumerSearch()">
+                                        <span>Clear</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SEARCH RESULTS -->
+                    <div id="searchResultsSection" class="hidden">
+                        <div class="section-header-row">
+                            <div class="section-heading">
+                                <i class="fa-solid fa-address-card" style="color: var(--brand-500);"></i>
+                                <span>Consumer Details</span>
+                                <span id="resultsCountBadge" class="count-badge">0 found</span>
+                            </div>
+                            <button type="button" id="exportSelectedSheetBtn" class="btn btn-outline btn-sm hidden" onclick="exportActiveSheetExcel()">
+                                <i class="fa-solid fa-file-excel" style="color: var(--success);"></i> Export Sheet (.xlsx)
+                            </button>
+                        </div>
+
+                        <div id="resultsLoading" class="empty-state hidden">
+                            <div class="spinner" style="margin: 0 auto 12px;"></div>
+                            <p>Searching consumer records...</p>
+                        </div>
+
+                        <div id="resultsGrid" class="results-grid"></div>
+                    </div>
+                </section>
+
+                <!-- PERMITTED SHEETS VIEW (Opened from sidebar Sheets button) -->
+                <section id="sheetsPage" class="hidden animate-in">
+                    <div class="panel-card">
+                        <div class="section-header-row">
+                            <div class="section-heading">
+                                <i class="fa-solid fa-folder-open" style="color: var(--brand-500);"></i>
+                                <span>My Sheets</span>
+                                <span id="sheetsCountBadge" class="count-badge">0</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                                <div class="input-wrap" style="width: 220px;">
+                                    <i class="fa-solid fa-filter input-icon-left" style="font-size: 13px;"></i>
+                                    <input type="text" id="sheetsFilterInput" class="input-control" style="height: 38px; font-size: 13px;" placeholder="Filter sheets..." oninput="renderSheetsList()">
+                                </div>
+                                <button type="button" id="homeImportShortcutBtn" class="btn btn-primary btn-sm hidden" onclick="navigateTo('#/import')">
+                                    <i class="fa-solid fa-plus"></i> Import Sheet
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="sheetsLoading" class="empty-state">
+                            <div class="spinner" style="margin: 0 auto 12px;"></div>
+                            <p>Syncing authorized sheets...</p>
+                        </div>
+
+                        <div id="sheetsEmpty" class="empty-state hidden">
+                            <i class="fa-solid fa-table"></i>
+                            <h4>No sheets available</h4>
+                            <p>Authorized spreadsheets assigned to your account will appear here.</p>
+                        </div>
+
+                        <div id="sheetsGrid" class="sheets-grid"></div>
+                    </div>
+                </section>
+
+                <!-- ADMIN: IMPORT EXCEL SHEET -->
+                <section id="importPage" class="hidden animate-in">
+                    <div class="upload-grid">
+                        <div class="panel-card">
+                            <h3 class="section-heading" style="margin-bottom: 18px;">
+                                <i class="fa-solid fa-file-excel" style="color: var(--success);"></i>
+                                <span>Import New Spreadsheet</span>
+                            </h3>
+
+                            <div class="form-group">
+                                <label class="form-label" for="sheetTitleInput">Spreadsheet Title</label>
+                                <div class="input-wrap">
+                                    <i class="fa-solid fa-heading input-icon-left"></i>
+                                    <input type="text" id="sheetTitleInput" class="input-control" placeholder="e.g. Hubli Division Data">
+                                </div>
+                            </div>
+
+                            <div class="file-dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <p style="font-size: 14px; font-weight: 600; color: var(--text-primary);">Drop Excel file here, or <span style="color: var(--brand-500);">browse</span></p>
+                                <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Supports .xlsx and .xls workbooks</p>
+                            </div>
+                            <input type="file" id="fileInput" accept=".xlsx,.xls" onchange="handleFileSelect(event)">
+
+                            <div id="fileInfo" class="selected-file-pill">
+                                <span><i class="fa-solid fa-file-excel" style="color: var(--success); margin-right: 8px;"></i><span id="fileNameDisplay"></span></span>
+                                <button type="button" class="input-action-right" style="position: static; color: var(--error);" onclick="clearFileSelection()" aria-label="Remove selected file">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+
+                            <button type="button" id="importBtn" class="btn btn-primary btn-full" onclick="startExcelImport()">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>Upload &amp; Process Sheet</span>
+                            </button>
+
+                            <div id="progressContainer" class="progress-wrap">
+                                <div class="progress-track">
+                                    <div id="progressBar" class="progress-fill"></div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted);">
+                                    <span id="progressStatus">Preparing...</span>
+                                    <span id="progressPercentage">0%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3 class="section-heading" style="margin-bottom: 18px;">
+                                <i class="fa-solid fa-database" style="color: var(--brand-500);"></i>
+                                <span>All Database Sheets</span>
+                            </h3>
+                            <div id="adminSheetsList" style="display: flex; flex-direction: column; gap: 12px; max-height: 460px; overflow-y: auto;"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ADMIN: USER MANAGEMENT -->
+                <section id="usersPage" class="hidden animate-in">
+                    <div class="panel-card">
+                        <div class="section-header-row">
+                            <div class="section-heading">
+                                <i class="fa-solid fa-users" style="color: var(--brand-500);"></i>
+                                <span>User Accounts &amp; Permissions</span>
+                                <span id="usersCountBadge" class="count-badge">0</span>
+                            </div>
+                            <div class="input-wrap" style="width: 240px;">
+                                <i class="fa-solid fa-magnifying-glass input-icon-left" style="font-size: 13px;"></i>
+                                <input type="text" id="usersSearchInput" class="input-control" style="height: 38px; font-size: 13px;" placeholder="Search users..." oninput="renderUsersTable()">
+                            </div>
+                        </div>
+
+                        <div id="usersLoading" class="empty-state">
+                            <div class="spinner" style="margin: 0 auto 12px;"></div>
+                            <p>Loading users...</p>
+                        </div>
+
+                        <div id="usersEmpty" class="empty-state hidden">
+                            <i class="fa-solid fa-user-slash"></i>
+                            <h4>No users found</h4>
+                            <p>Registered non-admin and admin users will appear here.</p>
+                        </div>
+
+                        <div id="usersTableWrap" class="table-wrap hidden">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Sheet Access</th>
+                                        <th style="text-align: right;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ADMIN: APP UPDATER VERSION -->
+                <section id="updaterPage" class="hidden animate-in">
+                    <div class="panel-card" style="max-width: 640px;">
+                        <h3 class="section-heading" style="margin-bottom: 6px;">
+                            <i class="fa-solid fa-cloud-arrow-down" style="color: var(--brand-500);"></i>
+                            <span>Updater Version (Broadcast APK Update)</span>
+                        </h3>
+                        <p style="font-size: 13.5px; color: var(--text-secondary); margin-bottom: 20px;">
+                            Send an update notification to all mobile app users. The app verifies the version number against the installed APK and shows an Install Update prompt.
+                        </p>
+
+                        <form onsubmit="publishAppUpdate(event)">
+                            <div class="form-group">
+                                <label class="form-label" for="updaterVersionInput">New Version Number</label>
+                                <div class="input-wrap">
+                                    <i class="fa-solid fa-code-branch input-icon-left"></i>
+                                    <input type="text" id="updaterVersionInput" class="input-control" placeholder="e.g. 1.1" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="updaterApkUrlInput">New Version Link (Direct APK URL or Download Page)</label>
+                                <div class="input-wrap">
+                                    <i class="fa-solid fa-link input-icon-left"></i>
+                                    <input type="url" id="updaterApkUrlInput" class="input-control" placeholder="https://example.com/hescom-v1.1.apk" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="updaterMessageInput">Message to Users (Optional)</label>
+                                <input type="text" id="updaterMessageInput" class="input-control no-left-icon" placeholder="Bug fixes and performance improvements.">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Update Mode</label>
+                                <div style="display: flex; gap: 16px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--bg-subtle);">
+                                    <label class="checkbox-label">
+                                        <input type="radio" name="updaterForceMode" id="updaterNormalRadio" value="normal" checked>
+                                        <span>Normal Update (User can dismiss)</span>
+                                    </label>
+                                    <label class="checkbox-label" style="color: var(--error); font-weight: 600;">
+                                        <input type="radio" name="updaterForceMode" id="updaterForceRadio" value="force">
+                                        <span>Force Update (Required to install)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px;">
+                                <button type="submit" id="publishUpdateBtn" class="btn btn-primary">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>Send Update to All Users</span>
+                                </button>
+                                <button type="button" class="btn btn-danger-outline" onclick="clearAppUpdateNotice()">
+                                    <i class="fa-solid fa-ban"></i>
+                                    <span>Disable Update Notice</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="app-footer">
+                HESCOM Consumer &amp; Sheet Management Portal &bull; Gouse_bnkp
+            </footer>
         </div>
+    </div>
 
-        <div class="dashboard-grid">
-            <!-- Left Side: Upload Spreadsheet Form -->
-            <div class="glass-card upload-card">
-                <h3 class="section-title"><i class="fa-solid fa-file-excel"></i> Import New Sheet</h3>
-                
-                <div class="input-group">
-                    <label for="sheetTitleInput">Spreadsheet Title</label>
-                    <i class="fa-solid fa-heading" style="top: 36px;"></i>
-                    <input type="text" id="sheetTitleInput" class="input-field" style="padding-left: 36px;" placeholder="Hubli Division Data" required>
-                </div>
-
-                <div class="file-dropzone" onclick="document.getElementById('fileInput').click()" id="dropzone">
-                    <i class="fa-solid fa-cloud-arrow-up"></i>
-                    <p>Drag and drop your Excel file here, or <span>browse</span></p>
-                    <p style="font-size: 11px; margin-top: 6px; color: var(--text-secondary);">Supports .xlsx and .xls formats</p>
-                </div>
-                <input type="file" id="fileInput" accept=".xlsx, .xls" onchange="handleFileSelect(event)">
-
-                <div class="selected-file-info" id="fileInfo">
-                    <span><i class="fa-solid fa-file-excel" style="color: var(--success); margin-right: 8px;"></i><span id="fileNameDisplay">data.xlsx</span></span>
-                    <button type="button" onclick="clearFileSelection()"><i class="fa-solid fa-trash"></i></button>
-                </div>
-
-                <button class="btn" onclick="startExcelImport()" id="importBtn" style="margin-top: 24px;">
-                    <i class="fa-solid fa-circle-play" style="margin-right: 8px;"></i> Upload & Process Sheet
+    <!-- =========================================================
+         MODALS
+         ========================================================= -->
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="forgotModalTitle">Reset your password</h3>
+                <button type="button" class="btn btn-icon" onclick="closeModal('forgotPasswordModal')" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
                 </button>
-
-                <!-- Progress Meter -->
-                <div class="progress-container" id="progressContainer">
-                    <div class="progress-bar-wrapper">
-                        <div class="progress-bar" id="progressBar"></div>
-                    </div>
-                    <div class="progress-text">
-                        <span id="progressStatus">Uploading...</span>
-                        <span id="progressPercentage">0%</span>
-                    </div>
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-secondary); margin-bottom: 16px;">
+                Enter your registered email address and we will send you a Firebase password reset link.
+            </p>
+            <div class="form-group">
+                <label class="form-label" for="resetEmailInput">Email Address</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-envelope input-icon-left"></i>
+                    <input type="email" id="resetEmailInput" class="input-control" placeholder="name@hescom.com">
                 </div>
             </div>
-
-            <!-- Right Side: Recent Sheets list -->
-            <div class="glass-card sheets-card">
-                <h3 class="section-title"><i class="fa-solid fa-table-list"></i> Database Sheets</h3>
-                
-                <div class="sheets-list" id="sheetsList">
-                    <div style="text-align: center; color: var(--text-secondary); padding: 40px 0;">
-                        <i class="fa-solid fa-spinner fa-spin" style="font-size: 24px; margin-bottom: 12px;"></i>
-                        <p>Syncing spreadsheets list...</p>
-                    </div>
-                </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('forgotPasswordModal')">Cancel</button>
+                <button type="button" id="sendResetBtn" class="btn btn-primary btn-sm" onclick="handlePasswordReset()">Send Reset Link</button>
             </div>
         </div>
     </div>
 
-    <!-- Firebase App SDK (compat package) -->
+    <!-- Terms Modal -->
+    <div id="termsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="termsModalTitle">Terms &amp; Usage Policy</h3>
+                <button type="button" class="btn btn-icon" onclick="closeModal('termsModal')" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.65;">
+                This portal is provided for authorized HESCOM consumer lookup and spreadsheet administration. Consumer records, phone numbers, and connection identifiers must only be accessed and updated for legitimate operational tasks. Administrators are responsible for managing sheet permissions and user access.
+            </p>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-sm" onclick="acceptTermsFromModal()">Accept &amp; Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Consumer Record Modal (Admin) -->
+    <div id="editRecordModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editRecordTitle">
+        <div class="modal-card" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3 id="editRecordTitle">Edit Consumer Record</h3>
+                <button type="button" class="btn btn-icon" onclick="closeModal('editRecordModal')" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="editRecordForm" onsubmit="saveEditedRecord(event)">
+                <div class="consumer-fields-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="editRrNo">RR No</label>
+                        <input type="text" id="editRrNo" class="input-control no-left-icon" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editConId">CON ID</label>
+                        <input type="text" id="editConId" class="input-control no-left-icon" required>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label class="form-label" for="editCustomerName">Customer Name</label>
+                        <input type="text" id="editCustomerName" class="input-control no-left-icon" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editTcAreaName">TC/Area Name</label>
+                        <input type="text" id="editTcAreaName" class="input-control no-left-icon">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editMrGvpName">MR/GVP Name</label>
+                        <input type="text" id="editMrGvpName" class="input-control no-left-icon">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editTariff">Tariff</label>
+                        <input type="text" id="editTariff" class="input-control no-left-icon">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editMeterSlNo">Meter SL No</label>
+                        <input type="text" id="editMeterSlNo" class="input-control no-left-icon">
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label class="form-label" for="editPhoneNo">Phone No</label>
+                        <input type="text" id="editPhoneNo" class="input-control no-left-icon">
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label class="form-label" for="editOnlinePayUrl">Online Payment Link</label>
+                        <input type="url" id="editOnlinePayUrl" class="input-control no-left-icon">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('editRecordModal')">Cancel</button>
+                    <button type="submit" id="saveEditRecordBtn" class="btn btn-primary btn-sm">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Sheet Permissions Modal (Admin) -->
+    <div id="permissionsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="permissionsModalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="permissionsModalTitle">Manage Sheet Access</h3>
+                <button type="button" class="btn btn-icon" onclick="closeModal('permissionsModal')" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p id="permissionsUserLabel" style="font-size: 13.5px; color: var(--text-secondary); margin-bottom: 14px;"></p>
+            <div id="permissionsChecklist" style="display: flex; flex-direction: column; gap: 10px; max-height: 280px; overflow-y: auto;"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('permissionsModal')">Cancel</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveUserPermissions()">Save Permissions</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Stack -->
+    <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+    <!-- Firebase SDK (compat) & SheetJS -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-    <!-- SheetJS for Browser Excel Parsing -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
     <script>
-        // HESCOM Firebase Configuration (Extracted from Android project context)
+        /* =========================================================
+           Firebase Initialization (Preserved Credentials & Schema)
+           ========================================================= */
         const firebaseConfig = {
             apiKey: "AIzaSyC5wEujgm0_cy3jVOnfze5K7CCCUk-uWJo",
             authDomain: "office-4683e.firebaseapp.com",
@@ -527,252 +2427,1280 @@
             messagingSenderId: "229291993112"
         };
 
-        // Initialize Firebase
         firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
         const database = firebase.database();
 
-        let selectedFile = null;
+        /* =========================================================
+           Application State
+           ========================================================= */
+        const state = {
+            authReady: false,
+            user: null,
+            profile: null,
+            isAdmin: false,
+            permittedSheetIds: new Set(),
+            sheets: [],
+            sheetDataCache: {},
+            sheetDataPromises: {},
+            selectedSheetId: null,
+            searchMode: 'all', // 'all' | 'conId' | 'rrNo'
+            searchResults: [],
+            hasSearched: false,
+            users: [],
+            selectedFile: null,
+            editingRecord: null,
+            permissionsTargetUid: null,
+            userListenerRef: null,
+            sheetsListenerRef: null,
+            usersListenerRef: null,
+            isAuthSubmitting: false
+        };
 
-        // Monitor Auth state changes
-        auth.onAuthStateChanged(user => {
-            const loginSection = document.getElementById('loginSection');
-            const dashboardSection = document.getElementById('dashboardSection');
-            const errorMsg = document.getElementById('errorMsg');
-
-            if (user) {
-                // Fetch user data node to confirm role
-                database.ref('users/' + user.uid).once('value').then(snapshot => {
-                    const data = snapshot.val();
-                    if (!data) {
-                        showLoginError("Account profile data not found.");
-                        auth.signOut();
-                        return;
-                    }
-
-                    if (data.banned) {
-                        showLoginError("Your account has been banned.");
-                        auth.signOut();
-                        return;
-                    }
-
-                    if (data.role !== 'admin') {
-                        showLoginError("Access denied. You are not an admin.");
-                        auth.signOut();
-                        return;
-                    }
-
-                    // Logged in as Admin
-                    document.getElementById('userNameText').innerText = user.email;
-                    document.getElementById('avatarText').innerText = user.email.substring(0, 1).toUpperCase();
-                    
-                    loginSection.style.display = 'none';
-                    dashboardSection.style.display = 'flex';
-                    errorMsg.style.display = 'none';
-
-                    // Load Sheets List
-                    syncSheetsList();
-                }).catch(err => {
-                    showLoginError("Profile validation failed: " + err.message);
-                    auth.signOut();
-                });
-            } else {
-                loginSection.style.display = 'block';
-                dashboardSection.style.display = 'none';
+        /* =========================================================
+           Theme & Toast Helpers
+           ========================================================= */
+        function initTheme() {
+            const saved = localStorage.getItem('hescom_theme') || 'light';
+            applyTheme(saved);
+            const savedEmail = localStorage.getItem('hescom_remember_email');
+            if (savedEmail) {
+                document.getElementById('loginEmail').value = savedEmail;
+                document.getElementById('rememberMeCheckbox').checked = true;
             }
-        });
-
-        function showLoginError(msg) {
-            const errorMsg = document.getElementById('errorMsg');
-            errorMsg.innerText = msg;
-            errorMsg.style.display = 'block';
         }
 
-        // Handle Login Submission
-        function handleLogin(e) {
-            e.preventDefault();
-            const email = document.getElementById('emailInput').value.trim();
-            const password = document.getElementById('passwordInput').value;
-            const loginBtn = document.getElementById('loginBtn');
-            const errorMsg = document.getElementById('errorMsg');
-
-            loginBtn.innerText = "Authenticating...";
-            loginBtn.disabled = true;
-            errorMsg.style.display = 'none';
-
-            auth.signInWithEmailAndPassword(email, password)
-                .then(userCredential => {
-                    loginBtn.innerText = "Sign In to Dashboard";
-                    loginBtn.disabled = false;
-                })
-                .catch(error => {
-                    loginBtn.innerText = "Sign In to Dashboard";
-                    loginBtn.disabled = false;
-                    showLoginError(error.message);
-                });
-        }
-
-        // Handle Sign Out
-        function handleLogout() {
-            auth.signOut().then(() => {
-                document.getElementById('loginForm').reset();
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('hescom_theme', theme);
+            document.querySelectorAll('.theme-toggle-icon').forEach(icon => {
+                icon.className = theme === 'dark'
+                    ? 'fa-solid fa-sun theme-toggle-icon'
+                    : 'fa-solid fa-moon theme-toggle-icon';
             });
         }
 
-        // Drag & Drop event bindings
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        }
+
+        function showToast(message, type = 'info') {
+            const stack = document.getElementById('toastStack');
+            const toast = document.createElement('div');
+            toast.className = 'toast ' + type;
+            const iconClass = type === 'success'
+                ? 'fa-solid fa-circle-check'
+                : type === 'error'
+                    ? 'fa-solid fa-circle-exclamation'
+                    : 'fa-solid fa-circle-info';
+            const iconColor = type === 'success'
+                ? 'var(--success)'
+                : type === 'error'
+                    ? 'var(--error)'
+                    : 'var(--brand-500)';
+            toast.innerHTML = `<i class="${iconClass}" style="color:${iconColor};"></i><span>${escapeHtml(message)}</span>`;
+            stack.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(6px)';
+                toast.style.transition = 'all 0.2s ease';
+                setTimeout(() => toast.remove(), 220);
+            }, 3400);
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /* =========================================================
+           Router & View State Machine (Fixes Blank/Disappearing UI)
+           ========================================================= */
+        function getCurrentRoute() {
+            const raw = (window.location.hash || '').replace(/^#/, '');
+            const clean = raw.split('?')[0];
+            if (clean === '/login' || clean === '/signup' || clean === '/home' || clean === '/sheets' || clean === '/import' || clean === '/users' || clean === '/updater') {
+                return clean;
+            }
+            return state.user && state.profile ? '/home' : '/login';
+        }
+
+        function navigateTo(hashRoute) {
+            const target = hashRoute.startsWith('#') ? hashRoute : '#' + hashRoute;
+            if (window.location.hash !== target) {
+                window.location.hash = target;
+            } else {
+                renderRoute();
+            }
+        }
+
+        window.addEventListener('hashchange', renderRoute);
+
+        function renderRoute() {
+            const bootScreen = document.getElementById('bootScreen');
+            const authView = document.getElementById('authView');
+            const appShell = document.getElementById('appShell');
+
+            if (!state.authReady) {
+                bootScreen.classList.remove('hidden');
+                authView.classList.add('hidden');
+                appShell.classList.add('hidden');
+                return;
+            }
+
+            bootScreen.classList.add('hidden');
+            let route = getCurrentRoute();
+
+            const isAuthenticated = Boolean(state.user && state.profile);
+
+            // Redirect guards & canonical hash sync
+            if (!isAuthenticated && (route !== '/login' && route !== '/signup')) {
+                route = '/login';
+                history.replaceState(null, '', '#/login');
+            } else if (isAuthenticated && (route === '/login' || route === '/signup')) {
+                route = '/home';
+                history.replaceState(null, '', '#/home');
+            } else if (!window.location.hash) {
+                history.replaceState(null, '', '#' + route);
+            }
+
+            if (!isAuthenticated) {
+                appShell.classList.add('hidden');
+                authView.classList.remove('hidden');
+                renderAuthSubView(route);
+                return;
+            }
+
+            // Authenticated shell
+            authView.classList.add('hidden');
+            appShell.classList.remove('hidden');
+
+            // Admin-only route guard
+            if ((route === '/import' || route === '/users' || route === '/updater') && !state.isAdmin) {
+                route = '/home';
+                history.replaceState(null, '', '#/home');
+            }
+
+            const homePage = document.getElementById('homePage');
+            const sheetsPage = document.getElementById('sheetsPage');
+            const importPage = document.getElementById('importPage');
+            const usersPage = document.getElementById('usersPage');
+            const updaterPage = document.getElementById('updaterPage');
+
+            homePage.classList.add('hidden');
+            sheetsPage.classList.add('hidden');
+            importPage.classList.add('hidden');
+            usersPage.classList.add('hidden');
+            updaterPage.classList.add('hidden');
+
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.route === '#' + route);
+            });
+
+            const titleEl = document.getElementById('topbarTitle');
+            if (route === '/sheets') {
+                sheetsPage.classList.remove('hidden');
+                titleEl.textContent = 'Sheets';
+                renderSheetsList();
+            } else if (route === '/import') {
+                importPage.classList.remove('hidden');
+                titleEl.textContent = 'Import Excel Sheet';
+                renderAdminSheetsList();
+            } else if (route === '/users') {
+                usersPage.classList.remove('hidden');
+                titleEl.textContent = 'Manage Users';
+                subscribeUsersList();
+            } else if (route === '/updater') {
+                updaterPage.classList.remove('hidden');
+                titleEl.textContent = 'Updater Version';
+                loadCurrentUpdateConfig();
+            } else {
+                homePage.classList.remove('hidden');
+                titleEl.textContent = 'Find a consumer';
+            }
+        }
+
+        function renderAuthSubView(route) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const tabLogin = document.getElementById('tabLoginBtn');
+            const tabSignup = document.getElementById('tabSignupBtn');
+
+            clearAuthAlerts();
+
+            if (route === '/signup') {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+                tabLogin.classList.remove('active');
+                tabSignup.classList.add('active');
+            } else {
+                signupForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                tabSignup.classList.remove('active');
+                tabLogin.classList.add('active');
+            }
+        }
+
+        /* =========================================================
+           Firebase Auth State & Profile Synchronization
+           ========================================================= */
+        const bootTimeout = setTimeout(() => {
+            if (!state.authReady) {
+                state.authReady = true;
+                renderRoute();
+            }
+        }, 6000);
+
+        auth.onAuthStateChanged(user => {
+            clearTimeout(bootTimeout);
+            detachDataListeners();
+
+            if (!user) {
+                state.user = null;
+                state.profile = null;
+                state.isAdmin = false;
+                state.permittedSheetIds.clear();
+                state.sheets = [];
+                state.searchResults = [];
+                state.hasSearched = false;
+                state.authReady = true;
+                renderRoute();
+                return;
+            }
+
+            const userRef = database.ref('users/' + user.uid);
+            state.userListenerRef = userRef;
+            userRef.on('value', snapshot => {
+                const data = snapshot.val();
+                if (!data) {
+                    if (state.isAuthSubmitting) return;
+                    showAuthAlertError('Account profile data not found.');
+                    auth.signOut();
+                    return;
+                }
+
+                if (data.banned) {
+                    showAuthAlertError('Your account has been banned.');
+                    auth.signOut();
+                    return;
+                }
+
+                state.user = user;
+                state.profile = data;
+                state.isAdmin = data.role === 'admin';
+                state.permittedSheetIds.clear();
+                if (data.permissions) {
+                    Object.keys(data.permissions).forEach(sheetId => {
+                        if (data.permissions[sheetId] === true) {
+                            state.permittedSheetIds.add(sheetId);
+                        }
+                    });
+                }
+
+                updateUserChrome();
+                state.authReady = true;
+                subscribeSheetsList();
+                renderRoute();
+            }, err => {
+                state.authReady = true;
+                showAuthAlertError('Failed to verify profile: ' + err.message);
+                auth.signOut();
+            });
+        });
+
+        function detachDataListeners() {
+            if (state.userListenerRef) {
+                state.userListenerRef.off();
+                state.userListenerRef = null;
+            }
+            if (state.sheetsListenerRef) {
+                state.sheetsListenerRef.off();
+                state.sheetsListenerRef = null;
+            }
+            if (state.usersListenerRef) {
+                state.usersListenerRef.off();
+                state.usersListenerRef = null;
+            }
+        }
+
+        function updateUserChrome() {
+            const displayName = (state.profile && state.profile.name) || state.user.email || 'User';
+            const initials = displayName.trim().substring(0, 1).toUpperCase() || 'U';
+            document.getElementById('sidebarAvatar').textContent = initials;
+            document.getElementById('sidebarUserName').textContent = displayName;
+            document.getElementById('sidebarUserRole').textContent = state.isAdmin ? 'ADMIN' : 'USER';
+
+            const adminNav = document.getElementById('adminNavSection');
+            const homeImportBtn = document.getElementById('homeImportShortcutBtn');
+            if (state.isAdmin) {
+                adminNav.classList.remove('hidden');
+                homeImportBtn.classList.remove('hidden');
+            } else {
+                adminNav.classList.add('hidden');
+                homeImportBtn.classList.add('hidden');
+            }
+        }
+
+        /* =========================================================
+           Auth Form Handlers & Validation
+           ========================================================= */
+        function clearAuthAlerts() {
+            document.getElementById('authAlertError').classList.remove('visible');
+            document.getElementById('authAlertSuccess').classList.remove('visible');
+            document.querySelectorAll('.field-error').forEach(el => {
+                el.textContent = '';
+                el.classList.remove('visible');
+            });
+            document.querySelectorAll('.input-control.is-invalid').forEach(el => {
+                el.classList.remove('is-invalid');
+            });
+        }
+
+        function showAuthAlertError(msg) {
+            document.getElementById('authAlertSuccess').classList.remove('visible');
+            document.getElementById('authAlertErrorText').textContent = msg;
+            document.getElementById('authAlertError').classList.add('visible');
+        }
+
+        function showAuthAlertSuccess(msg) {
+            document.getElementById('authAlertError').classList.remove('visible');
+            document.getElementById('authAlertSuccessText').textContent = msg;
+            document.getElementById('authAlertSuccess').classList.add('visible');
+        }
+
+        function setFieldError(inputId, errorId, msg) {
+            const input = document.getElementById(inputId);
+            const err = document.getElementById(errorId);
+            if (input) input.classList.add('is-invalid');
+            if (err) {
+                err.textContent = msg;
+                err.classList.add('visible');
+            }
+        }
+
+        function setButtonLoading(btnId, isLoading, defaultLabel, loadingLabel) {
+            const btn = document.getElementById(btnId);
+            if (!btn) return;
+            btn.disabled = isLoading;
+            btn.innerHTML = isLoading
+                ? `<div class="spinner" style="width:18px;height:18px;border-width:2.5px;border-color:rgba(255,255,255,0.35);border-top-color:#fff;"></div><span>${loadingLabel}</span>`
+                : `<span class="btn-label">${defaultLabel}</span>`;
+        }
+
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-regular fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-regular fa-eye';
+            }
+        }
+
+        function updatePasswordStrength(pw) {
+            const meter = document.getElementById('strengthMeter');
+            const text = document.getElementById('strengthText');
+            const bars = [
+                document.getElementById('strBar1'),
+                document.getElementById('strBar2'),
+                document.getElementById('strBar3'),
+                document.getElementById('strBar4')
+            ];
+
+            if (!pw) {
+                meter.classList.remove('visible');
+                return;
+            }
+            meter.classList.add('visible');
+
+            let score = 0;
+            if (pw.length >= 6) score++;
+            if (pw.length >= 8 && /[A-Z]/.test(pw)) score++;
+            if (/[0-9]/.test(pw)) score++;
+            if (/[^A-Za-z0-9]/.test(pw)) score++;
+
+            const palette = ['#EF4444', '#F59E0B', '#0284C7', '#10B981'];
+            const labels = ['Weak', 'Fair', 'Good', 'Strong'];
+            const idx = Math.max(0, score - 1);
+
+            bars.forEach((bar, i) => {
+                bar.style.background = i < score ? palette[idx] : 'var(--border-subtle)';
+            });
+            text.textContent = 'Password strength: ' + labels[idx];
+            text.style.color = palette[idx];
+        }
+
+        function mapAuthError(error) {
+            const code = error && error.code ? error.code : '';
+            if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+                return 'Invalid email or password. Please check your credentials and try again.';
+            }
+            if (code === 'auth/email-already-in-use') {
+                return 'An account with this email already exists. Try signing in instead.';
+            }
+            if (code === 'auth/too-many-requests') {
+                return 'Too many failed attempts. Please wait a moment and try again.';
+            }
+            return error.message || 'Authentication failed.';
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            clearAuthAlerts();
+
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const remember = document.getElementById('rememberMeCheckbox').checked;
+
+            let valid = true;
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                setFieldError('loginEmail', 'loginEmailError', 'Please enter a valid email address.');
+                valid = false;
+            }
+            if (!password) {
+                setFieldError('loginPassword', 'loginPasswordError', 'Password is required.');
+                valid = false;
+            }
+            if (!valid) return;
+
+            if (remember) {
+                localStorage.setItem('hescom_remember_email', email);
+            } else {
+                localStorage.removeItem('hescom_remember_email');
+            }
+
+            setButtonLoading('loginSubmitBtn', true, 'Sign In', 'Signing in...');
+
+            const persistence = remember
+                ? firebase.auth.Auth.Persistence.LOCAL
+                : firebase.auth.Auth.Persistence.SESSION;
+
+            auth.setPersistence(persistence)
+                .then(() => auth.signInWithEmailAndPassword(email, password))
+                .then(() => {
+                    setButtonLoading('loginSubmitBtn', false, 'Sign In', 'Signing in...');
+                })
+                .catch(err => {
+                    setButtonLoading('loginSubmitBtn', false, 'Sign In', 'Signing in...');
+                    showAuthAlertError(mapAuthError(err));
+                });
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            clearAuthAlerts();
+
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            const termsAccepted = document.getElementById('termsCheckbox').checked;
+
+            let valid = true;
+            if (!name) {
+                setFieldError('signupName', 'signupNameError', 'Full Name is required.');
+                valid = false;
+            }
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                setFieldError('signupEmail', 'signupEmailError', 'Please enter a valid email address.');
+                valid = false;
+            }
+            if (!password || password.length < 6) {
+                setFieldError('signupPassword', 'signupPasswordError', 'Password must be at least 6 characters.');
+                valid = false;
+            }
+            if (confirmPassword !== password) {
+                setFieldError('signupConfirmPassword', 'signupConfirmError', 'Passwords do not match.');
+                valid = false;
+            }
+            if (!termsAccepted) {
+                setFieldError('', 'signupTermsError', 'Please accept the Terms & Usage Policy to continue.');
+                valid = false;
+            }
+            if (!valid) return;
+
+            state.isAuthSubmitting = true;
+            setButtonLoading('signupSubmitBtn', true, 'Create Account', 'Creating account...');
+
+            auth.createUserWithEmailAndPassword(email, password)
+                .then(cred => {
+                    const uid = cred.user ? cred.user.uid : '';
+                    const role = email.toLowerCase().includes('admin') ? 'admin' : 'user';
+                    const userMap = {
+                        name: name,
+                        email: email,
+                        uid: uid,
+                        role: role
+                    };
+                    return database.ref('users/' + uid).set(userMap);
+                })
+                .then(() => {
+                    state.isAuthSubmitting = false;
+                    setButtonLoading('signupSubmitBtn', false, 'Create Account', 'Creating account...');
+                    showToast('Account created successfully!', 'success');
+                    navigateTo('#/home');
+                })
+                .catch(err => {
+                    state.isAuthSubmitting = false;
+                    setButtonLoading('signupSubmitBtn', false, 'Create Account', 'Creating account...');
+                    showAuthAlertError(mapAuthError(err));
+                });
+        }
+
+        function handleLogout() {
+            auth.signOut().then(() => {
+                document.getElementById('loginPassword').value = '';
+                clearConsumerSearch();
+                navigateTo('#/login');
+                showToast('Signed out successfully.', 'info');
+            });
+        }
+
+        function openForgotPasswordModal() {
+            document.getElementById('resetEmailInput').value = document.getElementById('loginEmail').value.trim();
+            openModal('forgotPasswordModal');
+        }
+
+        function handlePasswordReset() {
+            const email = document.getElementById('resetEmailInput').value.trim();
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showToast('Please enter a valid email address.', 'error');
+                return;
+            }
+            const btn = document.getElementById('sendResetBtn');
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+            auth.sendPasswordResetEmail(email)
+                .then(() => {
+                    btn.disabled = false;
+                    btn.textContent = 'Send Reset Link';
+                    closeModal('forgotPasswordModal');
+                    showAuthAlertSuccess('Password reset email sent to ' + email + '.');
+                })
+                .catch(err => {
+                    btn.disabled = false;
+                    btn.textContent = 'Send Reset Link';
+                    showToast('Reset failed: ' + err.message, 'error');
+                });
+        }
+
+        function openTermsModal() {
+            openModal('termsModal');
+        }
+
+        function acceptTermsFromModal() {
+            document.getElementById('termsCheckbox').checked = true;
+            closeModal('termsModal');
+        }
+
+        /* =========================================================
+           Sidebar & Modal Helpers
+           ========================================================= */
+        function openSidebar() {
+            document.getElementById('sidebar').classList.add('open');
+            document.getElementById('sidebarBackdrop').classList.add('open');
+        }
+
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebarBackdrop').classList.remove('open');
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        /* =========================================================
+           Sheets Sync & Consumer Search (CON ID + RR No)
+           ========================================================= */
+        function subscribeSheetsList() {
+            if (state.sheetsListenerRef) {
+                state.sheetsListenerRef.off();
+            }
+            const sheetsRef = database.ref('sheets');
+            state.sheetsListenerRef = sheetsRef;
+            document.getElementById('sheetsLoading').classList.remove('hidden');
+
+            sheetsRef.on('value', snapshot => {
+                document.getElementById('sheetsLoading').classList.add('hidden');
+                const items = [];
+                snapshot.forEach(child => {
+                    const sheet = child.val();
+                    if (!sheet) return;
+                    const sheetId = child.key;
+                    if (state.isAdmin || state.permittedSheetIds.has(sheetId)) {
+                        items.push({ ...sheet, id: sheetId });
+                    }
+                });
+                items.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                state.sheets = items;
+                renderSheetsList();
+                renderAdminSheetsList();
+                preloadSheetsCache(items);
+            }, err => {
+                document.getElementById('sheetsLoading').classList.add('hidden');
+                showToast('Failed to load sheets: ' + err.message, 'error');
+            });
+        }
+
+        function renderSheetsList() {
+            const filter = (document.getElementById('sheetsFilterInput').value || '').trim().toLowerCase();
+            const grid = document.getElementById('sheetsGrid');
+            const empty = document.getElementById('sheetsEmpty');
+            const badge = document.getElementById('sheetsCountBadge');
+
+            const filtered = state.sheets.filter(s =>
+                !filter || (s.title || '').toLowerCase().includes(filter)
+            );
+            badge.textContent = filtered.length;
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            filtered.forEach(sheet => {
+                const card = document.createElement('div');
+                card.className = 'sheet-card' + (state.selectedSheetId === sheet.id ? ' selected' : '');
+                card.onclick = () => selectSheetForLookup(sheet);
+
+                const deleteBtnHtml = state.isAdmin
+                    ? `<button type="button" class="btn btn-icon" title="Delete sheet" onclick="event.stopPropagation(); deleteSheet('${escapeHtml(sheet.id)}', '${escapeHtml(sheet.title)}')" style="color: var(--error);"><i class="fa-regular fa-trash-can"></i></button>`
+                    : '';
+
+                card.innerHTML = `
+                    <div class="sheet-card-left">
+                        <div class="sheet-icon-box"><i class="fa-solid fa-file-excel"></i></div>
+                        <div style="min-width: 0; flex: 1;">
+                            <div class="sheet-title">${escapeHtml(sheet.title)}</div>
+                            <div class="sheet-meta">${escapeHtml(sheet.importedDate || '')} &bull; ${sheet.rowsCount || 0} rows</div>
+                        </div>
+                    </div>
+                    <div class="sheet-actions">
+                        ${deleteBtnHtml}
+                        <i class="fa-solid fa-chevron-right" style="color: var(--text-muted); font-size: 13px;"></i>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function selectSheetForLookup(sheet) {
+            state.selectedSheetId = sheet.id;
+            document.getElementById('activeSheetScopeName').textContent = sheet.title;
+            document.getElementById('activeSheetScopePill').classList.add('visible');
+            if (state.isAdmin) {
+                document.getElementById('exportSelectedSheetBtn').classList.remove('hidden');
+            }
+            renderSheetsList();
+            navigateTo('#/home');
+            searchConsumers(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function clearSheetScope() {
+            state.selectedSheetId = null;
+            document.getElementById('activeSheetScopePill').classList.remove('visible');
+            document.getElementById('exportSelectedSheetBtn').classList.add('hidden');
+            renderSheetsList();
+            const q = document.getElementById('consumerSearchInput').value.trim();
+            if (q) {
+                searchConsumers();
+            } else {
+                document.getElementById('searchResultsSection').classList.add('hidden');
+            }
+        }
+
+        function setSearchMode(mode) {
+            state.searchMode = mode;
+            document.querySelectorAll('.mode-chip').forEach(chip => {
+                chip.classList.toggle('active', chip.dataset.mode === mode);
+            });
+            const label = document.getElementById('consumerSearchLabel');
+            const input = document.getElementById('consumerSearchInput');
+            if (mode === 'conId') {
+                label.textContent = 'Connection ID (CON ID)';
+                input.placeholder = 'Enter Connection ID (CON ID)';
+            } else if (mode === 'rrNo') {
+                label.textContent = 'RR No';
+                input.placeholder = 'Enter RR No (e.g. GDCL12A)';
+            } else if (mode === 'meterSlNo') {
+                label.textContent = 'Meter SL No';
+                input.placeholder = 'Enter Meter SL No';
+            } else if (mode === 'phoneNo') {
+                label.textContent = 'Phone No';
+                input.placeholder = 'Enter Phone No';
+            } else {
+                label.textContent = 'RR No / Connection ID / Meter SL No / Phone No';
+                input.placeholder = 'Enter RR No, Connection ID, Meter SL or Phone';
+            }
+            if (input.value.trim()) {
+                searchConsumers();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('consumerSearchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', () => {
+                    const inlineClear = document.getElementById('consumerInlineClear');
+                    inlineClear.classList.toggle('hidden', !searchInput.value.trim());
+                });
+            }
+        });
+
+        function handleConsumerInputBlur() {
+            const val = document.getElementById('consumerSearchInput').value.trim();
+            if (val.length >= 2) {
+                searchConsumers();
+            }
+        }
+
+        function clearConsumerSearch() {
+            const input = document.getElementById('consumerSearchInput');
+            input.value = '';
+            document.getElementById('consumerInlineClear').classList.add('hidden');
+            state.searchResults = [];
+            state.hasSearched = false;
+            if (!state.selectedSheetId) {
+                document.getElementById('searchResultsSection').classList.add('hidden');
+            } else {
+                searchConsumers(true);
+            }
+        }
+
+        async function ensureSheetCached(sheet) {
+            if (state.sheetDataCache[sheet.id]) return state.sheetDataCache[sheet.id];
+            if (state.sheetDataPromises[sheet.id]) return state.sheetDataPromises[sheet.id];
+
+            const p = database.ref('sheet_data/' + sheet.id).once('value').then(snapshot => {
+                const list = [];
+                snapshot.forEach(child => {
+                    const rec = child.val();
+                    if (!rec) return;
+                    const rrL = String(rec.rrNo || '').toLowerCase();
+                    const rrAN = rrL.replace(/[^a-z0-9]/g, '');
+                    const conL = String(rec.conId || '').toLowerCase();
+                    const conNorm = conL.replace(/,/g, '').replace(/\.0+$/, '');
+                    const rawMeter = rec.meterSlNo ?? rec.meter_sl_no ?? rec.meterSLNo ?? rec.meterNo ?? rec.slNo ?? rec['Meter SL No'] ?? rec.meterSl ?? '';
+                    const meterL = String(rawMeter).trim().toLowerCase();
+                    const meterAN = meterL.replace(/[^a-z0-9]/g, '');
+                    const meterNZ = meterAN.replace(/^0+/, '');
+                    const phoneL = String(rec.phoneNo || '').toLowerCase();
+                    const phoneDigits = phoneL.replace(/[, \-\s]+/g, '');
+                    list.push({
+                        ...rec,
+                        meterSlNo: String(rawMeter).trim(),
+                        id: child.key,
+                        _sheetId: sheet.id,
+                        _sheetTitle: sheet.title,
+                        _rrL: rrL,
+                        _rrAN: rrAN,
+                        _conL: conL,
+                        _conNorm: conNorm,
+                        _meterL: meterL,
+                        _meterAN: meterAN,
+                        _meterNZ: meterNZ,
+                        _phoneL: phoneL,
+                        _phoneDigits: phoneDigits
+                    });
+                });
+                state.sheetDataCache[sheet.id] = list;
+                delete state.sheetDataPromises[sheet.id];
+                return list;
+            }).catch(err => {
+                delete state.sheetDataPromises[sheet.id];
+                throw err;
+            });
+
+            state.sheetDataPromises[sheet.id] = p;
+            return p;
+        }
+
+        function preloadSheetsCache(sheets) {
+            (sheets || []).slice(0, 8).forEach(sheet => {
+                if (!state.sheetDataCache[sheet.id]) {
+                    ensureSheetCached(sheet).catch(() => {});
+                }
+            });
+        }
+
+        async function searchConsumers(allowEmptyPreview = false) {
+            const rawQuery = document.getElementById('consumerSearchInput').value.trim();
+            const queryLower = rawQuery.toLowerCase();
+            const queryDigits = queryLower.replace(/[, \-\s]+/g, '').replace(/\.0+$/, '');
+            const queryAlphaNum = queryLower.replace(/[^a-z0-9]/g, '');
+            const queryNoZeros = queryAlphaNum.replace(/^0+/, '');
+
+            if (!rawQuery && !allowEmptyPreview && !state.selectedSheetId) {
+                showToast('Enter RR No, Connection ID, Meter SL No or Phone No to search.', 'info');
+                document.getElementById('consumerSearchInput').focus();
+                return;
+            }
+
+            const targetSheets = state.selectedSheetId
+                ? state.sheets.filter(s => s.id === state.selectedSheetId)
+                : state.sheets;
+
+            const resultsSection = document.getElementById('searchResultsSection');
+            const resultsLoading = document.getElementById('resultsLoading');
+            const resultsGrid = document.getElementById('resultsGrid');
+
+            resultsSection.classList.remove('hidden');
+            resultsLoading.classList.remove('hidden');
+            resultsGrid.innerHTML = '';
+
+            if (targetSheets.length === 0) {
+                resultsLoading.classList.add('hidden');
+                document.getElementById('resultsCountBadge').textContent = '0 found';
+                resultsGrid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <h4>No accessible sheets</h4>
+                        <p>Ask an administrator to grant access to at least one sheet.</p>
+                    </div>`;
+                return;
+            }
+
+            setButtonLoading('btnShowDetails', true, 'Show Details', 'Searching...');
+
+            try {
+                const allArrays = await Promise.all(targetSheets.map(s => ensureSheetCached(s)));
+
+                if (!rawQuery) {
+                    const preview = [];
+                    for (const arr of allArrays) {
+                        for (const rec of arr) {
+                            preview.push(rec);
+                            if (preview.length >= 20) break;
+                        }
+                        if (preview.length >= 20) break;
+                    }
+                    state.searchResults = preview;
+                } else {
+                    const exact = [];
+                    const prefix = [];
+                    const substr = [];
+
+                    function rankVal(val, norm, strippedZeros) {
+                        if (!val) return 0;
+                        if (val === queryLower ||
+                            (norm && queryAlphaNum && norm === queryAlphaNum) ||
+                            (norm && queryDigits && norm === queryDigits) ||
+                            (strippedZeros && queryNoZeros && strippedZeros === queryNoZeros)) return 1;
+                        if (val.startsWith(queryLower) ||
+                            (norm && queryAlphaNum && norm.startsWith(queryAlphaNum)) ||
+                            (norm && queryDigits && norm.startsWith(queryDigits)) ||
+                            (strippedZeros && queryNoZeros && strippedZeros.startsWith(queryNoZeros))) return 2;
+                        if (val.includes(queryLower) ||
+                            (norm && queryAlphaNum && norm.includes(queryAlphaNum)) ||
+                            (norm && queryDigits && norm.includes(queryDigits)) ||
+                            (strippedZeros && queryNoZeros && strippedZeros.includes(queryNoZeros))) return 3;
+                        return 0;
+                    }
+
+                    for (const arr of allArrays) {
+                        for (const rec of arr) {
+                            let best = 0;
+                            const ranks = [
+                                rankVal(rec._rrL, rec._rrAN),
+                                rankVal(rec._conL, rec._conNorm),
+                                rankVal(rec._meterL, rec._meterAN, rec._meterNZ),
+                                rankVal(rec._phoneL, rec._phoneDigits)
+                            ];
+                            for (const r of ranks) {
+                                if (r !== 0 && (best === 0 || r < best)) best = r;
+                                if (best === 1) break;
+                            }
+                            if (best === 1) exact.push(rec);
+                            else if (best === 2 && prefix.length < 50) prefix.push(rec);
+                            else if (best === 3 && substr.length < 50) substr.push(rec);
+                            if (exact.length >= 50) break;
+                        }
+                        if (exact.length >= 50) break;
+                    }
+
+                    state.searchResults = [...exact, ...prefix, ...substr].slice(0, 50);
+                }
+
+                state.hasSearched = true;
+                renderSearchResults();
+            } catch (err) {
+                showToast('Search failed: ' + err.message, 'error');
+            } finally {
+                resultsLoading.classList.add('hidden');
+                setButtonLoading('btnShowDetails', false, 'Show Details', 'Searching...');
+            }
+        }
+
+        function renderSearchResults() {
+            const grid = document.getElementById('resultsGrid');
+            const badge = document.getElementById('resultsCountBadge');
+            grid.innerHTML = '';
+
+            badge.textContent = state.searchResults.length + ' found';
+
+            if (state.searchResults.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <h4>No consumer records matched</h4>
+                        <p>Try checking the Connection ID (CON ID) or RR No, or switch search mode to "All".</p>
+                    </div>`;
+                return;
+            }
+
+            state.searchResults.forEach((rec, index) => {
+                const card = document.createElement('article');
+                card.className = 'consumer-card';
+
+                let payUrl = (rec.onlinePayUrl || '').trim();
+                if (payUrl && !payUrl.startsWith('http://') && !payUrl.startsWith('https://')) {
+                    payUrl = 'https://' + payUrl;
+                }
+
+                const adminBtns = state.isAdmin
+                    ? `<div style="display: flex; gap: 8px;">
+                           <button type="button" class="btn btn-outline btn-sm" onclick="openEditRecordModal(${index})"><i class="fa-solid fa-pen"></i> Edit</button>
+                           <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteConsumerRecord(${index})"><i class="fa-solid fa-trash"></i></button>
+                       </div>`
+                    : '';
+
+                const payBtn = payUrl
+                    ? `<button type="button" class="btn btn-primary btn-sm" onclick="openOnlinePayWithConId('${escapeHtml(payUrl)}', '${escapeHtml(rec.conId || '')}')"><i class="fa-solid fa-up-right-from-square"></i> Online Payment</button>`
+                    : '';
+
+                const dashboardBtn = `<button type="button" class="btn btn-outline btn-sm" onclick="openExternalPortalWithConId('https://hescomrural.nsoft.in/MainDefault.aspx', '${escapeHtml(rec.conId || '')}')"><i class="fa-solid fa-gauge-high"></i> Dashboard</button>`;
+
+                card.innerHTML = `
+                    <div class="consumer-card-top">
+                        <div>
+                            <div class="consumer-rr">${escapeHtml(rec.rrNo || 'N/A')}</div>
+                            <div class="consumer-sheet-tag"><i class="fa-solid fa-table" style="margin-right: 4px;"></i>${escapeHtml(rec._sheetTitle || '')}</div>
+                        </div>
+                        <span class="status-pill">${escapeHtml(rec.status || 'Live')}</span>
+                    </div>
+
+                    <div class="consumer-fields-grid">
+                        <div class="detail-field-tile">
+                            <div class="detail-field-label">CON ID</div>
+                            <button type="button" class="copy-conid-btn" onclick="copyConId('${escapeHtml(rec.conId || '')}')" title="Copy Connection ID">
+                                <span>${escapeHtml(rec.conId || 'N/A')}</span>
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="detail-field-tile">
+                            <div class="detail-field-label">Customer Name</div>
+                            <div class="detail-field-value">${escapeHtml(rec.customerName || 'N/A')}</div>
+                        </div>
+                        <div class="detail-field-tile">
+                            <div class="detail-field-label">TC / Area Name</div>
+                            <div class="detail-field-value">${escapeHtml(rec.tcAreaName || 'N/A')}</div>
+                        </div>
+                        <div class="detail-field-tile">
+                            <div class="detail-field-label">MR / GVP Name</div>
+                            <div class="detail-field-value">${escapeHtml(rec.mrGvpName || 'N/A')}</div>
+                        </div>
+                        <div class="detail-field-tile">
+                            <div class="detail-field-label">Tariff</div>
+                            <div class="detail-field-value">${escapeHtml(rec.tariff || 'N/A')}</div>
+                        </div>
+                        <div class="detail-field-tile">
+                            <div class="detail-field-label">Meter SL No</div>
+                            <div class="detail-field-value">${escapeHtml(rec.meterSlNo || 'N/A')}</div>
+                        </div>
+                        <div class="detail-field-tile" style="grid-column: 1 / -1;">
+                            <div class="detail-field-label">Phone No</div>
+                            <div class="detail-field-value">${escapeHtml(rec.phoneNo || 'N/A')}</div>
+                        </div>
+                    </div>
+
+                    <div class="consumer-card-actions">
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            ${payBtn}
+                            ${dashboardBtn}
+                        </div>
+                        ${adminBtns}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function normalizeConId(conId) {
+            const trimmed = String(conId || '').trim();
+            if (/^[0-9,]+(\.0+)?$/.test(trimmed)) {
+                return trimmed.replace(/,/g, '').replace(/\.0+$/, '');
+            }
+            return trimmed;
+        }
+
+        function copyConId(conId) {
+            const clean = normalizeConId(conId);
+            if (!clean) return;
+            navigator.clipboard.writeText(clean)
+                .then(() => showToast('Copied Connection ID: ' + clean, 'success'))
+                .catch(() => showToast('Connection ID: ' + clean, 'info'));
+        }
+
+        function openExternalPortalWithConId(url, conId) {
+            const clean = normalizeConId(conId);
+            if (clean) {
+                navigator.clipboard.writeText(clean)
+                    .then(() => showToast('Connection ID ' + clean + ' copied — paste (Ctrl+V) in Consumer ID box.', 'success'))
+                    .catch(() => showToast('Connection ID: ' + clean, 'info'));
+            }
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function openOnlinePayWithConId(url, conId) {
+            openExternalPortalWithConId(url, conId);
+        }
+
+        function refreshCurrentData() {
+            const route = getCurrentRoute();
+            state.sheetDataCache = {};
+            state.sheetDataPromises = {};
+            if (route === '/users' && state.isAdmin) {
+                subscribeUsersList();
+            } else {
+                subscribeSheetsList();
+                if (state.hasSearched || state.selectedSheetId) {
+                    searchConsumers(Boolean(state.selectedSheetId));
+                }
+            }
+            showToast('Data refreshed.', 'info');
+        }
+
+        /* =========================================================
+           Admin Record Edit / Delete / Export
+           ========================================================= */
+        function openEditRecordModal(index) {
+            const rec = state.searchResults[index];
+            if (!rec) return;
+            state.editingRecord = rec;
+            document.getElementById('editRrNo').value = rec.rrNo || '';
+            document.getElementById('editConId').value = rec.conId || '';
+            document.getElementById('editCustomerName').value = rec.customerName || '';
+            document.getElementById('editTcAreaName').value = rec.tcAreaName || '';
+            document.getElementById('editMrGvpName').value = rec.mrGvpName || '';
+            document.getElementById('editTariff').value = rec.tariff || '';
+            document.getElementById('editMeterSlNo').value = rec.meterSlNo || '';
+            document.getElementById('editPhoneNo').value = rec.phoneNo || '';
+            document.getElementById('editOnlinePayUrl').value = rec.onlinePayUrl || '';
+            openModal('editRecordModal');
+        }
+
+        function saveEditedRecord(e) {
+            e.preventDefault();
+            const rec = state.editingRecord;
+            if (!rec) return;
+
+            const updated = {
+                id: rec.id,
+                rrNo: document.getElementById('editRrNo').value.trim(),
+                conId: document.getElementById('editConId').value.trim(),
+                customerName: document.getElementById('editCustomerName').value.trim(),
+                tcAreaName: document.getElementById('editTcAreaName').value.trim(),
+                mrGvpName: document.getElementById('editMrGvpName').value.trim(),
+                tariff: document.getElementById('editTariff').value.trim(),
+                meterSlNo: document.getElementById('editMeterSlNo').value.trim(),
+                phoneNo: document.getElementById('editPhoneNo').value.trim(),
+                status: rec.status || 'Live',
+                onlinePayUrl: document.getElementById('editOnlinePayUrl').value.trim()
+            };
+
+            const btn = document.getElementById('saveEditRecordBtn');
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+
+            database.ref('sheet_data/' + rec._sheetId + '/' + rec.id).set(updated)
+                .then(() => {
+                    delete state.sheetDataCache[rec._sheetId];
+                    btn.disabled = false;
+                    btn.textContent = 'Save Changes';
+                    closeModal('editRecordModal');
+                    showToast('Consumer record updated.', 'success');
+                    searchConsumers(Boolean(state.selectedSheetId));
+                })
+                .catch(err => {
+                    btn.disabled = false;
+                    btn.textContent = 'Save Changes';
+                    showToast('Update failed: ' + err.message, 'error');
+                });
+        }
+
+        function deleteConsumerRecord(index) {
+            const rec = state.searchResults[index];
+            if (!rec) return;
+            if (!confirm(`Delete record ${rec.rrNo} (${rec.customerName})?`)) return;
+
+            database.ref('sheet_data/' + rec._sheetId + '/' + rec.id).remove()
+                .then(() => {
+                    delete state.sheetDataCache[rec._sheetId];
+                    showToast('Record deleted.', 'success');
+                    searchConsumers(Boolean(state.selectedSheetId));
+                })
+                .catch(err => showToast('Delete failed: ' + err.message, 'error'));
+        }
+
+        function exportActiveSheetExcel() {
+            if (!state.isAdmin || !state.selectedSheetId) return;
+            const sheet = state.sheets.find(s => s.id === state.selectedSheetId);
+            const title = sheet ? sheet.title : 'HESCOM_Export';
+
+            database.ref('sheet_data/' + state.selectedSheetId).once('value')
+                .then(snapshot => {
+                    const rows = [['RRNo', 'CON ID', 'Customer Name', 'TC/Area Name', 'MR/GVP Name', 'Tariff', 'Meter SL No', 'Phone No', 'Status', 'Online Payment Link']];
+                    snapshot.forEach(child => {
+                        const r = child.val();
+                        if (!r) return;
+                        rows.push([
+                            r.rrNo || '', r.conId || '', r.customerName || '',
+                            r.tcAreaName || '', r.mrGvpName || '', r.tariff || '',
+                            r.meterSlNo || '', r.phoneNo || '', r.status || '', r.onlinePayUrl || ''
+                        ]);
+                    });
+                    const ws = XLSX.utils.aoa_to_sheet(rows);
+                    const wb = XLSX.utils.book_new();
+                    XLSX.utils.book_append_sheet(wb, ws, 'HESCOM Log');
+                    XLSX.writeFile(wb, title.replace(/\s+/g, '_') + '_export.xlsx');
+                    showToast('Excel workbook exported.', 'success');
+                })
+                .catch(err => showToast('Export failed: ' + err.message, 'error'));
+        }
+
+        /* =========================================================
+           Admin Excel Import (Preserves Original Mapping & Schema)
+           ========================================================= */
         const dropzone = document.getElementById('dropzone');
-        
-        ['dragenter', 'dragover'].forEach(eventName => {
-            dropzone.addEventListener(eventName, e => {
+        ['dragenter', 'dragover'].forEach(ev => {
+            dropzone.addEventListener(ev, e => {
                 e.preventDefault();
                 dropzone.classList.add('dragover');
-            }, false);
+            });
         });
-
-        ['dragleave', 'drop'].forEach(eventName => {
-            dropzone.addEventListener(eventName, e => {
+        ['dragleave', 'drop'].forEach(ev => {
+            dropzone.addEventListener(ev, e => {
                 e.preventDefault();
                 dropzone.classList.remove('dragover');
-            }, false);
+            });
         });
-
         dropzone.addEventListener('drop', e => {
-            const dt = e.dataTransfer;
-            const files = dt.files;
-            if (files.length > 0) {
-                setFileSelection(files[0]);
-            }
+            if (e.dataTransfer.files.length > 0) setFileSelection(e.dataTransfer.files[0]);
         });
 
         function handleFileSelect(e) {
-            const files = e.target.files;
-            if (files.length > 0) {
-                setFileSelection(files[0]);
-            }
+            if (e.target.files.length > 0) setFileSelection(e.target.files[0]);
         }
 
         function setFileSelection(file) {
             const ext = file.name.split('.').pop().toLowerCase();
             if (ext !== 'xlsx' && ext !== 'xls') {
-                alert("Please select a valid Excel file (.xlsx or .xls)");
+                showToast('Please select a valid Excel file (.xlsx or .xls).', 'error');
                 return;
             }
-            selectedFile = file;
-            document.getElementById('fileNameDisplay').innerText = file.name;
-            document.getElementById('fileInfo').style.display = 'flex';
+            state.selectedFile = file;
+            document.getElementById('fileNameDisplay').textContent = file.name;
+            document.getElementById('fileInfo').classList.add('visible');
         }
 
         function clearFileSelection() {
-            selectedFile = null;
+            state.selectedFile = null;
             document.getElementById('fileInput').value = '';
-            document.getElementById('fileInfo').style.display = 'none';
+            document.getElementById('fileInfo').classList.remove('visible');
         }
 
-        // Parse and Upload excel sheet to Firebase Realtime Database
         function startExcelImport() {
             const sheetTitle = document.getElementById('sheetTitleInput').value.trim();
             if (!sheetTitle) {
-                alert("Please enter a title for the spreadsheet.");
+                showToast('Please enter a spreadsheet title.', 'error');
                 return;
             }
-
-            if (!selectedFile) {
-                alert("Please choose an Excel file to upload.");
+            if (!state.selectedFile) {
+                showToast('Please select an Excel file first.', 'error');
                 return;
             }
 
             const importBtn = document.getElementById('importBtn');
             const progressContainer = document.getElementById('progressContainer');
-            const progressBar = document.getElementById('progressBar');
-            const progressStatus = document.getElementById('progressStatus');
-            const progressPercentage = document.getElementById('progressPercentage');
-
-            // Show progress indicator
             importBtn.disabled = true;
-            progressContainer.style.display = 'block';
-            updateProgress(10, "Reading Excel File...");
+            progressContainer.classList.add('visible');
+            updateProgress(10, 'Reading Excel file...');
 
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = function (e) {
                 try {
-                    updateProgress(30, "Parsing Spreadsheet Rows...");
+                    updateProgress(35, 'Parsing rows...');
                     const data = new Uint8Array(e.target.result);
-                    const workbook = XLSX.read(data, {type: 'array', cellDates: true});
-                    const firstSheetName = workbook.SheetNames[0];
-                    const worksheet = workbook.Sheets[firstSheetName];
-                    
-                    // Parse raw arrays
-                    const rows = XLSX.utils.sheet_to_json(worksheet, {header: 1});
+                    const workbook = XLSX.read(data, { type: 'array', cellDates: true });
+                    const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+                    const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, raw: false, defval: '' });
+
                     if (rows.length <= 1) {
-                        throw new Error("Excel sheet is empty or has no header row.");
+                        throw new Error('Excel sheet is empty or has no header row.');
                     }
 
-                    updateProgress(50, "Mapping Columns...");
-                    // Parse Headers (Row 0)
+                    updateProgress(55, 'Mapping columns...');
                     const headerRow = rows[0];
                     const headerMap = {};
                     for (let c = 0; c < headerRow.length; c++) {
                         const cellValue = String(headerRow[c] || '').trim().toLowerCase();
-                        if (cellValue.includes("rr")) headerMap["rrNo"] = c;
-                        else if (cellValue.includes("con")) headerMap["conId"] = c;
-                        else if (cellValue.includes("mr") || cellValue.includes("gvp")) headerMap["mrGvpName"] = c;
-                        else if (cellValue.includes("area") || cellValue.includes("tc")) headerMap["tcAreaName"] = c;
-                        else if (cellValue.includes("customer") || cellValue.includes("name")) headerMap["customerName"] = c;
-                        else if (cellValue.includes("tariff")) headerMap["tariff"] = c;
-                        else if (cellValue.includes("phone")) headerMap["phoneNo"] = c;
-                        else if (cellValue.includes("status")) headerMap["status"] = c;
-                        else if (cellValue.includes("date") || cellValue.includes("service")) headerMap["serviceDate"] = c;
-                        else if (cellValue.includes("pay") || cellValue.includes("online") || cellValue.includes("link") || cellValue.includes("url")) headerMap["onlinePayUrl"] = c;
+                        const normHeader = cellValue.replace(/[._\-\s/]+/g, '');
+                        if (cellValue.includes('rr')) headerMap['rrNo'] = c;
+                        else if (cellValue.includes('con')) headerMap['conId'] = c;
+                        else if (normHeader.includes('metersl') || normHeader.includes('mtrsl') || normHeader.includes('meterno') || normHeader.includes('mtrno') || normHeader.includes('serial') || normHeader === 'slno' || cellValue.includes('meter')) headerMap['meterSlNo'] = c;
+                        else if (cellValue.includes('mr') || cellValue.includes('gvp')) headerMap['mrGvpName'] = c;
+                        else if (cellValue.includes('area') || cellValue.includes('tc')) headerMap['tcAreaName'] = c;
+                        else if (cellValue.includes('customer') || cellValue.includes('name')) headerMap['customerName'] = c;
+                        else if (cellValue.includes('tariff')) headerMap['tariff'] = c;
+                        else if (cellValue.includes('phone') || cellValue.includes('mobile')) headerMap['phoneNo'] = c;
+                        else if (cellValue.includes('status')) headerMap['status'] = c;
+                        else if (cellValue.includes('pay') || cellValue.includes('online') || cellValue.includes('link') || cellValue.includes('url')) headerMap['onlinePayUrl'] = c;
+                        else if (headerMap['meterSlNo'] === undefined && normHeader.includes('sl')) headerMap['meterSlNo'] = c;
                     }
 
-                    updateProgress(70, "Preparing Database Payload...");
-
-                    const newSheetRef = database.ref('sheets').push();
-                    const newSheetId = newSheetRef.key;
-                    
-                    // Date Formatter: "May 25, 2026"
-                    const options = { month: 'short', day: '2-digit', year: 'numeric' };
-                    const currentDateStr = new Date().toLocaleDateString('en-US', options);
-
+                    updateProgress(75, 'Preparing database payload...');
+                    const newSheetId = database.ref('sheets').push().key;
+                    const currentDateStr = new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
                     const updates = {};
                     let importedRowsCount = 0;
 
                     for (let r = 1; r < rows.length; r++) {
                         const row = rows[r];
                         if (!row || row.length === 0) continue;
-
                         const hasValues = row.some(val => val !== undefined && val !== null && String(val).trim() !== '');
                         if (!hasValues) continue;
 
-                        const rrNo = getCellValue(row, headerMap["rrNo"] !== undefined ? headerMap["rrNo"] : 1, "GDCL" + (10 + r) + "A");
-                        const conId = getCellValue(row, headerMap["conId"] !== undefined ? headerMap["conId"] : 0, (900000.00 + (r * 2431.15)).toFixed(2));
-                        const customerName = getCellValue(row, headerMap["customerName"] !== undefined ? headerMap["customerName"] : 2, "Customer Name " + r);
-                        const tcAreaName = getCellValue(row, headerMap["tcAreaName"] !== undefined ? headerMap["tcAreaName"] : 3, "Area " + r);
-                        const mrGvpName = getCellValue(row, headerMap["mrGvpName"] !== undefined ? headerMap["mrGvpName"] : 4, "Officer " + r);
-                        const tariff = getCellValue(row, headerMap["tariff"] !== undefined ? headerMap["tariff"] : 5, "LT-1");
-                        const phoneNo = getCellValue(row, headerMap["phoneNo"] !== undefined ? headerMap["phoneNo"] : 6, "9,686,098,546.00");
-                        const status = getCellValue(row, headerMap["status"] !== undefined ? headerMap["status"] : 7, "Live");
-                        const serviceDate = getCellValue(row, headerMap["serviceDate"] !== undefined ? headerMap["serviceDate"] : 8, "6/12/1984");
-                        const onlinePayUrl = getCellValue(row, headerMap["onlinePayUrl"] !== undefined ? headerMap["onlinePayUrl"] : 9, "https://hescomrural.nsoft.in/OnlinePay.aspx");
-
                         const recordId = database.ref('sheet_data/' + newSheetId).push().key;
-
                         updates['sheet_data/' + newSheetId + '/' + recordId] = {
-                            rrNo: rrNo,
-                            conId: conId,
-                            customerName: customerName,
-                            tcAreaName: tcAreaName,
-                            mrGvpName: mrGvpName,
-                            tariff: tariff,
-                            phoneNo: phoneNo,
-                            status: status,
-                            serviceDate: serviceDate,
-                            onlinePayUrl: onlinePayUrl
+                            rrNo: getCellValue(row, headerMap['rrNo'] !== undefined ? headerMap['rrNo'] : 1, 'GDCL' + (10 + r) + 'A'),
+                            conId: getCellValue(row, headerMap['conId'] !== undefined ? headerMap['conId'] : 0, (900000.00 + (r * 2431.15)).toFixed(2)),
+                            customerName: getCellValue(row, headerMap['customerName'] !== undefined ? headerMap['customerName'] : 2, 'Customer Name ' + r),
+                            tcAreaName: getCellValue(row, headerMap['tcAreaName'] !== undefined ? headerMap['tcAreaName'] : 3, 'Area ' + r),
+                            mrGvpName: getCellValue(row, headerMap['mrGvpName'] !== undefined ? headerMap['mrGvpName'] : 4, 'Officer ' + r),
+                            tariff: getCellValue(row, headerMap['tariff'] !== undefined ? headerMap['tariff'] : 5, 'LT-1'),
+                            phoneNo: getCellValue(row, headerMap['phoneNo'] !== undefined ? headerMap['phoneNo'] : 6, '9,686,098,546.00'),
+                            meterSlNo: headerMap['meterSlNo'] !== undefined ? getCellValue(row, headerMap['meterSlNo'], '') : '',
+                            status: getCellValue(row, headerMap['status'] !== undefined ? headerMap['status'] : 7, 'Live'),
+                            onlinePayUrl: getCellValue(row, headerMap['onlinePayUrl'] !== undefined ? headerMap['onlinePayUrl'] : 9, 'https://hescomrural.nsoft.in/OnlinePay.aspx')
                         };
                         importedRowsCount++;
                     }
 
-                    // Add sheets project metadata
                     updates['sheets/' + newSheetId] = {
                         id: newSheetId,
                         title: sheetTitle,
@@ -782,130 +3710,302 @@
                         timestamp: Date.now()
                     };
 
-                    updateProgress(90, "Uploading data to Firebase...");
-
-                    // Write payload
+                    updateProgress(92, 'Uploading to Firebase...');
                     database.ref().update(updates)
                         .then(() => {
-                            updateProgress(100, "Import completed successfully!");
-                            setTimeout(() => {
-                                alert("Success! Imported " + importedRowsCount + " entries.");
-                                resetImportForm();
-                            }, 500);
+                            updateProgress(100, 'Import complete!');
+                            showToast(`Imported ${importedRowsCount} consumer rows.`, 'success');
+                            setTimeout(resetImportForm, 400);
                         })
                         .catch(err => {
-                            throw new Error("Firebase write failed: " + err.message);
+                            showToast('Upload failed: ' + err.message, 'error');
+                            resetImportForm();
                         });
-
                 } catch (err) {
-                    alert("Import Error: " + err.message);
+                    showToast('Import error: ' + err.message, 'error');
                     resetImportForm();
                 }
             };
-            
-            reader.onerror = function() {
-                alert("Could not read Excel file.");
+            reader.onerror = function () {
+                showToast('Could not read Excel file.', 'error');
                 resetImportForm();
             };
-
-            reader.readAsArrayBuffer(selectedFile);
-        }
-
-        function formatCellDate(val) {
-            if (val instanceof Date) {
-                const dd = String(val.getDate()).padStart(2, '0');
-                const mm = String(val.getMonth() + 1).padStart(2, '0');
-                const yyyy = val.getFullYear();
-                return dd + '/' + mm + '/' + yyyy;
-            }
-            return String(val || '');
+            reader.readAsArrayBuffer(state.selectedFile);
         }
 
         function getCellValue(row, colIndex, fallback) {
             const val = row[colIndex];
-            if (val === undefined || val === null || String(val).trim() === '') {
-                return fallback;
-            }
+            if (val === undefined || val === null || String(val).trim() === '') return fallback;
             if (val instanceof Date) {
-                return formatCellDate(val);
+                const dd = String(val.getDate()).padStart(2, '0');
+                const mm = String(val.getMonth() + 1).padStart(2, '0');
+                return dd + '/' + mm + '/' + val.getFullYear();
             }
             return String(val).trim();
         }
 
-        function updateProgress(percentage, status) {
-            document.getElementById('progressBar').style.width = percentage + "%";
-            document.getElementById('progressPercentage').innerText = percentage + "%";
-            document.getElementById('progressStatus').innerText = status;
+        function updateProgress(pct, label) {
+            document.getElementById('progressBar').style.width = pct + '%';
+            document.getElementById('progressPercentage').textContent = pct + '%';
+            document.getElementById('progressStatus').textContent = label;
         }
 
         function resetImportForm() {
             document.getElementById('importBtn').disabled = false;
-            document.getElementById('progressContainer').style.display = 'none';
+            document.getElementById('progressContainer').classList.remove('visible');
             document.getElementById('sheetTitleInput').value = '';
             clearFileSelection();
         }
 
-        // Read and sync sheets from Realtime Database
-        function syncSheetsList() {
-            const sheetsRef = database.ref('sheets');
-            sheetsRef.on('value', snapshot => {
-                const listContainer = document.getElementById('sheetsList');
-                listContainer.innerHTML = '';
-                
-                const sheets = [];
-                snapshot.forEach(child => {
-                    sheets.push(child.val());
-                });
-
-                if (sheets.length === 0) {
-                    listContainer.innerHTML = `
-                        <div style="text-align: center; color: var(--text-secondary); padding: 40px 0;">
-                            <i class="fa-solid fa-folder-open" style="font-size: 24px; margin-bottom: 12px; opacity: 0.5;"></i>
-                            <p>No spreadsheets in database yet.</p>
+        function renderAdminSheetsList() {
+            const container = document.getElementById('adminSheetsList');
+            if (!container) return;
+            container.innerHTML = '';
+            if (state.sheets.length === 0) {
+                container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-folder-open"></i><h4>No spreadsheets yet</h4><p>Upload your first workbook on the left.</p></div>`;
+                return;
+            }
+            state.sheets.forEach(sheet => {
+                const row = document.createElement('div');
+                row.className = 'sheet-card';
+                row.onclick = () => {
+                    navigateTo('#/home');
+                    selectSheetForLookup(sheet);
+                };
+                row.innerHTML = `
+                    <div class="sheet-card-left">
+                        <div class="sheet-icon-box"><i class="fa-solid fa-file-excel"></i></div>
+                        <div style="min-width: 0; flex: 1;">
+                            <div class="sheet-title">${escapeHtml(sheet.title)}</div>
+                            <div class="sheet-meta">${escapeHtml(sheet.importedDate || '')} &bull; ${sheet.rowsCount || 0} entries</div>
                         </div>
-                    `;
-                    return;
-                }
-
-                // Sort by timestamp descending
-                sheets.sort((a, b) => b.timestamp - a.timestamp);
-
-                sheets.forEach(sheet => {
-                    const div = document.createElement('div');
-                    div.className = 'sheet-item';
-                    div.innerHTML = `
-                        <div class="sheet-info">
-                            <h4>${sheet.title}</h4>
-                            <div class="sheet-meta">
-                                <span><i class="fa-solid fa-calendar-day" style="margin-right: 4px;"></i>${sheet.importedDate}</span>
-                                <span><i class="fa-solid fa-list-ol" style="margin-right: 4px;"></i>${sheet.rowsCount} entries</span>
-                            </div>
-                        </div>
-                        <button class="sheet-delete-btn" onclick="deleteSheet('${sheet.id}', '${sheet.title}')" title="Delete sheet and all data">
-                            <i class="fa-solid fa-trash-can"></i>
-                        </button>
-                    `;
-                    listContainer.appendChild(div);
-                });
+                    </div>
+                    <button type="button" class="btn btn-icon" style="color: var(--error);" onclick="event.stopPropagation(); deleteSheet('${escapeHtml(sheet.id)}', '${escapeHtml(sheet.title)}')" title="Delete sheet">
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
+                `;
+                container.appendChild(row);
             });
         }
 
-        // Delete spreadsheet metadata and associated rows
         function deleteSheet(sheetId, title) {
-            if (confirm("Are you sure you want to permanently delete '" + title + "' and all of its records? This cannot be undone.")) {
-                const updates = {};
-                updates['sheets/' + sheetId] = null;
-                updates['sheet_data/' + sheetId] = null;
-
-                database.ref().update(updates)
-                    .then(() => {
-                        alert("Sheet '" + title + "' deleted successfully.");
-                    })
-                    .catch(err => {
-                        alert("Delete failed: " + err.message);
-                    });
-            }
+            if (!confirm(`Permanently delete "${title}" and all of its consumer records?`)) return;
+            const updates = {};
+            updates['sheets/' + sheetId] = null;
+            updates['sheet_data/' + sheetId] = null;
+            database.ref().update(updates)
+                .then(() => {
+                    if (state.selectedSheetId === sheetId) clearSheetScope();
+                    showToast(`Sheet "${title}" deleted.`, 'success');
+                })
+                .catch(err => showToast('Delete failed: ' + err.message, 'error'));
         }
+
+        /* =========================================================
+           Admin Users Management
+           ========================================================= */
+        function subscribeUsersList() {
+            if (!state.isAdmin || state.usersListenerRef) return;
+            const usersRef = database.ref('users');
+            state.usersListenerRef = usersRef;
+            document.getElementById('usersLoading').classList.remove('hidden');
+
+            usersRef.on('value', snapshot => {
+                document.getElementById('usersLoading').classList.add('hidden');
+                const currentUid = state.user ? state.user.uid : '';
+                const list = [];
+                snapshot.forEach(child => {
+                    if (child.key === currentUid) return;
+                    const val = child.val() || {};
+                    list.push({
+                        uid: child.key,
+                        name: val.name || 'N/A',
+                        email: val.email || 'N/A',
+                        role: val.role || 'user',
+                        banned: Boolean(val.banned),
+                        permissions: val.permissions || {}
+                    });
+                });
+                state.users = list;
+                renderUsersTable();
+            }, err => {
+                document.getElementById('usersLoading').classList.add('hidden');
+                showToast('Failed to load users: ' + err.message, 'error');
+            });
+        }
+
+        function renderUsersTable() {
+            const filter = (document.getElementById('usersSearchInput').value || '').trim().toLowerCase();
+            const filtered = state.users.filter(u =>
+                !filter ||
+                u.name.toLowerCase().includes(filter) ||
+                u.email.toLowerCase().includes(filter)
+            );
+            document.getElementById('usersCountBadge').textContent = filtered.length;
+
+            const empty = document.getElementById('usersEmpty');
+            const wrap = document.getElementById('usersTableWrap');
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                empty.classList.remove('hidden');
+                wrap.classList.add('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+            wrap.classList.remove('hidden');
+
+            filtered.forEach(user => {
+                const permCount = Object.values(user.permissions || {}).filter(Boolean).length;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>
+                        <div style="font-weight: 700; color: var(--text-primary);">${escapeHtml(user.name)}</div>
+                        <div style="font-size: 12.5px; color: var(--text-muted);">${escapeHtml(user.email)}</div>
+                    </td>
+                    <td><span class="badge ${user.role === 'admin' ? 'badge-admin' : 'badge-user'}">${escapeHtml(user.role.toUpperCase())}</span></td>
+                    <td>${user.banned ? '<span class="badge badge-banned">BANNED</span>' : '<span class="badge" style="background:var(--success-bg);color:var(--success);">ACTIVE</span>'}</td>
+                    <td>${permCount} sheet(s)</td>
+                    <td style="text-align: right;">
+                        <div style="display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end;">
+                            <button type="button" class="btn btn-outline btn-sm" onclick="openPermissionsModal('${escapeHtml(user.uid)}')">Permissions</button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="toggleBanUser('${escapeHtml(user.uid)}', ${user.banned})">${user.banned ? 'Unban' : 'Ban'}</button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="sendUserPasswordReset('${escapeHtml(user.email)}')">Reset PW</button>
+                            <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteUserRecord('${escapeHtml(user.uid)}', '${escapeHtml(user.email)}')"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function openPermissionsModal(uid) {
+            const user = state.users.find(u => u.uid === uid);
+            if (!user) return;
+            state.permissionsTargetUid = uid;
+            document.getElementById('permissionsUserLabel').textContent = `Select spreadsheets accessible by ${user.email}:`;
+            const list = document.getElementById('permissionsChecklist');
+            list.innerHTML = '';
+
+            if (state.sheets.length === 0) {
+                list.innerHTML = '<p style="font-size: 13px; color: var(--text-muted);">No spreadsheets available.</p>';
+            } else {
+                state.sheets.forEach(sheet => {
+                    const checked = user.permissions && user.permissions[sheet.id] === true ? 'checked' : '';
+                    const label = document.createElement('label');
+                    label.className = 'checkbox-label';
+                    label.style.padding = '8px 10px';
+                    label.style.borderRadius = '10px';
+                    label.style.border = '1px solid var(--border-subtle)';
+                    label.innerHTML = `
+                        <input type="checkbox" class="perm-checkbox" data-sheet-id="${escapeHtml(sheet.id)}" ${checked}>
+                        <span>${escapeHtml(sheet.title)}</span>
+                    `;
+                    list.appendChild(label);
+                });
+            }
+            openModal('permissionsModal');
+        }
+
+        function saveUserPermissions() {
+            const uid = state.permissionsTargetUid;
+            if (!uid) return;
+            const permMap = {};
+            document.querySelectorAll('.perm-checkbox').forEach(cb => {
+                permMap[cb.dataset.sheetId] = cb.checked;
+            });
+            database.ref('users/' + uid + '/permissions').set(permMap)
+                .then(() => {
+                    closeModal('permissionsModal');
+                    showToast('User permissions updated.', 'success');
+                })
+                .catch(err => showToast('Failed to update permissions: ' + err.message, 'error'));
+        }
+
+        function toggleBanUser(uid, currentlyBanned) {
+            database.ref('users/' + uid + '/banned').set(!currentlyBanned)
+                .then(() => showToast(currentlyBanned ? 'User unbanned.' : 'User banned.', 'success'))
+                .catch(err => showToast('Action failed: ' + err.message, 'error'));
+        }
+
+        function sendUserPasswordReset(email) {
+            if (!email || email === 'N/A') return;
+            auth.sendPasswordResetEmail(email)
+                .then(() => showToast('Password reset email sent to ' + email, 'success'))
+                .catch(err => showToast('Failed to send reset: ' + err.message, 'error'));
+        }
+
+        function deleteUserRecord(uid, email) {
+            if (!confirm(`Delete profile record for ${email}?`)) return;
+            database.ref('users/' + uid).remove()
+                .then(() => showToast('User profile deleted.', 'success'))
+                .catch(err => showToast('Delete failed: ' + err.message, 'error'));
+        }
+
+        /* =========================================================
+           Admin App Version Updater (/app_update)
+           ========================================================= */
+        function loadCurrentUpdateConfig() {
+            if (!state.isAdmin) return;
+            database.ref('app_update').once('value').then(snap => {
+                const val = snap.val() || {};
+                document.getElementById('updaterVersionInput').value = val.latestVersion || '';
+                document.getElementById('updaterApkUrlInput').value = val.apkUrl || '';
+                document.getElementById('updaterMessageInput').value = val.message || '';
+                if (val.forceUpdate) {
+                    document.getElementById('updaterForceRadio').checked = true;
+                } else {
+                    document.getElementById('updaterNormalRadio').checked = true;
+                }
+            });
+        }
+
+        function publishAppUpdate(e) {
+            e.preventDefault();
+            if (!state.isAdmin) return;
+            const latestVersion = document.getElementById('updaterVersionInput').value.trim();
+            const apkUrl = document.getElementById('updaterApkUrlInput').value.trim();
+            const message = document.getElementById('updaterMessageInput').value.trim();
+            const forceUpdate = document.getElementById('updaterForceRadio').checked;
+
+            if (!latestVersion || !apkUrl) {
+                showToast('Version number and download link are required.', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('publishUpdateBtn');
+            btn.disabled = true;
+            database.ref('app_update').set({
+                latestVersion,
+                apkUrl,
+                message,
+                forceUpdate,
+                updatedAt: Date.now()
+            }).then(() => {
+                btn.disabled = false;
+                showToast('Update v' + latestVersion + ' sent to all app users!', 'success');
+            }).catch(err => {
+                btn.disabled = false;
+                showToast('Failed to send update: ' + err.message, 'error');
+            });
+        }
+
+        function clearAppUpdateNotice() {
+            if (!state.isAdmin) return;
+            database.ref('app_update').remove()
+                .then(() => {
+                    document.getElementById('updaterVersionInput').value = '';
+                    document.getElementById('updaterApkUrlInput').value = '';
+                    document.getElementById('updaterMessageInput').value = '';
+                    document.getElementById('updaterNormalRadio').checked = true;
+                    showToast('App update notice disabled.', 'info');
+                })
+                .catch(err => showToast('Failed: ' + err.message, 'error'));
+        }
+
+        // Boot
+        initTheme();
     </script>
 </body>
 </html>
